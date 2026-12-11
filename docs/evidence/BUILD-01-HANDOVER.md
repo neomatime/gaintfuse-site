@@ -4,7 +4,7 @@ Date: 11 December 2026. Partner: HIMARK SGC. Standard: HIMARK-ENG-001. Status: *
 
 ## 1. Implementation summary
 
-All 32 page types and five mega menus are built as a static-first Next.js site: home, About (3), Investment Approach (6), Strategies (5), Insights (listing, categories, 3 articles), Responsibility (5), Contact, Investor Access and recovery previews, Search, legal pages, 404. Features added at the client's request: loading splash, scroll-driven image effects (randomised per image), pinned announcement bar and header, pulsating-icon loader, oversized silhouette footer wordmark, office map, social links, animated counters, performance block on the home page.
+All 32 page types and five mega menus are built as a static-first Next.js site: home, About (3), Investment Approach (6), Strategies (5), Insights (listing, categories, 3 articles), Responsibility (5), Contact, Investor Access and recovery previews, Search, legal pages, 404. Features added at the client's request: loading splash (non-blocking), scroll-driven image effects (image only; pictures arrive whole and recede as they leave; Insights is completely still), pinned announcement bar and header with a scrolling highlights marquee (pause button, static line with reduced motion), home hero with background film, a scroll-driven home sequence (hero text fades, About slides over the hero while the film zooms, the performance band slides over About; off for reduced motion and without scroll-driven animation support, no zoom on phones), cinematic hover pace across the site, a deep-teal navigation whose mega menu grows out of the bar as one surface (page dims behind), a redesigned footer with a hovering orange icon, a night-band performance section, underlined search fields, a restrained orange (ember) accent, the second supplied photo set, and a click-to-play film on the Multi-Strategy page. Replaced since the first draft: the oversized silhouette footer wordmark was removed; the performance block was redesigned.
 
 ## 2. Architecture
 
@@ -14,7 +14,7 @@ Decisions and differences from SIGNAL: no SIGNAL data or marketing code imported
 
 ## 3. Design
 
-Boards were used for layout and copy: Approach (Compendium-2), Strategies (Design System), About (Batch 2, then restyled per later client instruction), home. Where the client later asked for something different (footer, hero, performance block, About layout) the client's request won. Photographs are the client's own (25 supplied files, web copies in `public/images/photos/`). Originals moved to `assets/photography/` so they are not served. Screenshots: `docs/evidence/screenshots/` (desktop and mobile; captured before the final About and pyramid changes, so recapture before client review).
+Boards were used for layout and copy: Approach (Compendium-2), Strategies (Design System), About (Batch 2, then restyled per later client instruction), home. Where the client later asked for something different (footer, hero, performance block, About layout) the client's request won. Photographs are the client's own: the home hero photo and film, plus a second set of 12 supplied photos (web copies in `public/images/photos/`, built by `pnpm photos` from `assets/photography/`). The hero film (`public/video/`) and photo usage rights are unconfirmed. Originals moved to `assets/photography/` so they are not served. Screenshots: `docs/evidence/screenshots/` (desktop and mobile; stale: captured before the hero film, footer, navigation, photo, ticker, performance and home-scroll changes, so recapture before client review with `node scripts/capture-screenshots.mjs`).
 
 Provisional layouts: breadcrumbs shown only on provisional pages; "Review draft" label in the header.
 
@@ -23,25 +23,26 @@ Provisional layouts: breadcrumbs shown only on provisional pages; "Review draft"
 | Check | Result |
 |---|---|
 | Lint, typecheck | pass |
-| Unit tests | 20 of 20 pass |
-| E2E + axe | 81 of 81 pass (run after About changes, before the pyramid alignment tweak) |
-| Secret scan | no matches |
-| Dependency audit | no known vulnerabilities |
+| Unit tests | 20 of 20 pass (11 Dec 2026) |
+| E2E + axe | 84 of 84 pass (local production build, 11 Dec 2026, after the film section) |
+| Secret scan | no matches (11 Dec 2026) |
+| Dependency audit | no known vulnerabilities (11 Dec 2026) |
 | Production gate (production-stage build, nothing approved) | pass, 455 files, no draft content |
-| Image check | all images load on all 25 audited routes (run before About changes) |
-| Release check | fails by design: 0 of 39 records approved |
+| Image check | all images load on audited routes (11 Dec 2026) |
+| Release check | fails by design: 0 of 39 records approved (11 Dec 2026) |
+| Production gate | last run in an earlier session (pass); not re-run after the film section, which adds a third-party frame source |
 
-Performance (mobile 390px, unthrottled lab, after optimisation): JS 160 KiB on every page (home, article and search budgets met; **detail-page budget of 150 KiB missed**, the Next.js framework alone is about 157 KiB gzip), CSS 12, fonts 48, images 117, 17 requests (within budget), CLS 0. The contact form's validation library was replaced with plain checks and link prefetching was switched off. Lighthouse home (simulated mobile, 5 runs): performance 94 to 98, median 94 (**target 95 missed**), LCP about 2.9 s (**target 2.5 s missed**; the hero photo paints last), accessibility 100, best practices 100, SEO 58 (expected, site is noindex). Navigation was redesigned (deep teal bar, darker ribbon, smooth mobile menu); 81 of 81 e2e tests pass.
+Performance (mobile 390px, unthrottled lab, re-measured 11 Dec 2026 with `scripts/measure.mjs`): JS 163 to 164 KiB on every page (home 180, article and search 170 budgets met; **detail-page budget of 150 KiB missed**, the Next.js framework alone is about 157 KiB gzip), CSS 14, fonts 48, images 227 to 320 (home 320, with the film poster), 17 to 18 requests (within budget), CLS 0, lab LCP 180 to 624 ms (unthrottled, so not comparable with the Lighthouse figure). The Multi-Strategy page makes no third-party request until the film is played. The contact form's validation library was replaced with plain checks and link prefetching was switched off. Lighthouse home (simulated mobile, 5 runs): performance 94 to 98, median 94 (**target 95 missed**), LCP about 2.9 s (**target 2.5 s missed**; the hero photo paints last), accessibility 100, best practices 100, SEO 58 (expected, site is noindex). **These Lighthouse figures pre-date the hero film, pinned-hero sequence, expanding nav and new photos and have not been re-run.**
 
 Accessibility: axe reports no violations on audited routes. This is not a WCAG 2.2 AA conformance claim; manual keyboard, screen reader and zoom testing is outstanding.
 
 Not executed: field performance, manual accessibility, cross-browser beyond Edge, Firefox (scroll-driven effects degrade to static images), real-device testing.
 
-CI: GitHub Actions run 48841954530 passed on 11 December 2026 (lint, typecheck, unit, secret scan, audit, build, e2e on Linux with Chromium). Branch protection and protected review are not configured.
+CI: GitHub Actions run 48881956452 (commit 9e799b0) passed on 11 December 2026 (lint, typecheck, unit, secret scan, audit, build, e2e on Linux with Chromium). Of the last 14 runs, 13 passed; the run for a868b2b failed on an intermittent e2e timeout (the loading screen could intercept a click), fixed in 0151215 by making it ignore pointer events. Vercel built all 14 corresponding commits (state READY). Branch protection and protected review are not configured.
 
 ## 5. Governance
 
-RTM (`docs/specs/13_REQUIREMENTS_TRACEABILITY_MATRIX.md`): 11 pass, 1 fail (PF-07), 5 not applicable, 14 blocked, 54 not run. Evidence is automated and local only.
+RTM (`docs/specs/13_REQUIREMENTS_TRACEABILITY_MATRIX.md`): 11 pass, 1 fail (PF-07), 5 not applicable, 14 blocked, 54 not run (counts unchanged; evidence text refreshed 11 Dec 2026). Evidence is automated and local only.
 
 Content gaps and flags for the client:
 1. Performance figures unverified; 50.1% annualised cannot exceed the 26.9% average over the same three years. Shown as illustrative, pending approval.
@@ -52,6 +53,9 @@ Content gaps and flags for the client:
 6. Net Zero document text appears borrowed from elsewhere (inference); verify.
 7. Photograph provenance and usage rights unconfirmed (CT-05).
 8. Investor access and contact are inert previews by instruction; no credentials or enquiries are handled.
+9. The Multi-Strategy page embeds a YouTube film (video id tTkAxtqkTtY, titled "Sibonelo Nkosi, Giantfuse Capital Partners - 121 Mining Investment Cape Town February 2025"). It is third-party, loads only after play via youtube-nocookie.com, and required widening the CSP frame-src. Its content has not been through compliance approval, and the page says so; the client should confirm it belongs on Multi-Strategy rather than Commodities.
+10. The announcement marquee departs from spec 06, which describes a short approved positioning line; it was requested by the client and reuses wording already on the linked pages. Record as a client-approved deviation.
+11. The home page was built with the hero film and an image-only treatment of tiles at the client's request; the allocation donut is 40/30/30 against the instruction's 40/34, 30/44, 30/22 example. Client to confirm.
 
 Standard: HIMARK-ENG-001 found at the HIMARK vault as version 0.1.0 (proposed); specs cite 0.2.0-draft. Not modified. No material learning recorded under section 15.
 
