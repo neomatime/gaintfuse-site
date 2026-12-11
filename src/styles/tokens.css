@@ -1,0 +1,47 @@
+/* Design tokens (spec 06 §2). Proposed values pending client brand confirmation. */
+@theme {
+  --color-*: initial;
+  --color-teal-950: #05272d;
+  --color-teal-900: #0b343b;
+  --color-accent: #007f8a;
+  --color-accent-light: #37c5c6;
+  --color-focus-dark: #7ce5e4;
+  --color-paper: #f5f3ef;
+  --color-white: #ffffff;
+  --color-ink: #152124;
+  --color-muted: #536063;
+  --color-divider: #cbd0ce;
+  --color-error: #9b2c1f;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-nav: 75rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+
+  /* Motion curves shared with SIGNAL. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root {
+  --container-max: 90rem;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+  --section-space: clamp(3rem, 5.5vw, 5.5rem);
+  --intro-delay: 0s;
+  --wordmark-ratio: 2400 / 240;
+}
+
+/* While the loading screen is present, entrances wait for it. */
+:root:has(.splash) {
+  --intro-delay: 0.95s;
+}

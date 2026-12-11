@@ -1,0 +1,55 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/layout/Footer";
+import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
+import { Header } from "@/components/navigation/Header";
+import { Logo } from "@/components/ui/Logo";
+import { siteConfig } from "@/config/site";
+import { getNavigation } from "@/lib/content";
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const nav = getNavigation();
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
+        Skip to main content
+      </a>
+
+      {/* Announcement bar and navigation stay pinned together while the page scrolls. */}
+      <div className="site-header sticky top-0 z-30">
+        <div className="on-dark bg-teal-950 text-white">
+          <div className="mx-auto flex min-h-10 max-w-(--container-max) items-center justify-between gap-4 px-5 text-xs nav:px-10 2xl:px-14">
+            {nav.announcement ? (
+              <Link href="/investment-approach" className="flex min-h-10 items-center gap-3">
+                {nav.announcement}
+                <ArrowRight aria-hidden="true" className="hidden size-3.5 shrink-0 sm:block" />
+              </Link>
+            ) : (
+              <span />
+            )}
+            <div className="flex shrink-0 items-center gap-5">
+              {!siteConfig.production && (
+                <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-accent-light uppercase">Review draft</span>
+              )}
+              {nav.access && (
+                <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
+                  Investor access
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <Header logo={<Logo priority />} sections={nav.sections} contact={nav.contact} access={nav.access} search={nav.search} />
+      </div>
+
+      <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <PageTransition>{children}</PageTransition>
+      </main>
+
+      <Footer />
+      <ScrollReveal />
+    </div>
+  );
+}

@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.vercel/
+# Private client material: keep out of any repository until its access controls are approved
+docs/source/
+docs/design-references/
