@@ -151,22 +151,41 @@ function Grid({ heading, items, variant }: Of<"grid">) {
   );
 }
 
-function Card({ item, compact, effect }: { item: Item; compact: boolean; effect: ReturnType<typeof mediaEffect> }) {
+function Card({ item, compact, effect, dark }: { item: Item; compact: boolean; effect: ReturnType<typeof mediaEffect>; dark: boolean }) {
+  if (item.art) {
+    // Picture first, with nothing laid over it: the caption sits below on the page itself.
+    const caption = (
+      <div className="pt-4">
+        <h3 className={compact ? "text-sm font-semibold tracking-[0.08em] uppercase" : "text-2xl font-light"}>{item.title}</h3>
+        {item.text && <p className={`mt-2 text-sm ${dark ? "text-white/85" : "text-muted"}`}>{item.text}</p>}
+        {item.href && <ArrowRight aria-hidden="true" className="mt-3 size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />}
+      </div>
+    );
+    const frame = (
+      <div {...effect} className={`image-zoom relative overflow-clip rounded-sm ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "aspect-4/3"}`}>
+        <Fill name={item.art} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 90vw" />
+      </div>
+    );
+    const classes = `group block ${dark ? "on-dark text-white" : ""}`;
+    return item.href ? (
+      <Link href={item.href} className={classes}>{frame}{caption}</Link>
+    ) : (
+      <div className={classes}>{frame}{caption}</div>
+    );
+  }
   const body = (
     <>
-      {item.art && <Fill name={item.art} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 90vw" className="-z-20" />}
-      <span className="card-shade absolute inset-0 -z-10" />
       {item.icon && <Icon name={item.icon} className="mb-4 size-9" />}
       <h3 className={compact ? "text-sm font-semibold tracking-[0.08em] uppercase" : "text-2xl font-light"}>{item.title}</h3>
       {item.text && <p className="mt-2 text-sm text-white/90">{item.text}</p>}
       {item.href && <ArrowRight aria-hidden="true" className="mt-4 size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />}
     </>
   );
-  const classes = `on-dark image-zoom group relative isolate flex flex-col justify-end overflow-clip rounded-sm p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
+  const classes = `on-dark group relative isolate flex flex-col justify-end overflow-clip rounded-sm bg-teal-900 p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
   return item.href ? (
-    <Link href={item.href} {...effect} className={classes}>{body}</Link>
+    <Link href={item.href} className={classes}>{body}</Link>
   ) : (
-    <div {...effect} className={classes}>{body}</div>
+    <div className={classes}>{body}</div>
   );
 }
 
@@ -176,7 +195,7 @@ function Cards({ eyebrow, heading, intro, link, items, columns, dark }: Of<"card
     <ul data-stagger className={`grid gap-3 ${compact ? "grid-cols-1 min-[26rem]:grid-cols-2 lg:grid-cols-4" : columnsFor[columns ?? items.length]}`}>
       {items.map((item, i) => (
         <li key={item.title}>
-          <Card item={item} compact={compact} effect={mediaEffect(items[0].title, i)} />
+          <Card item={item} compact={compact} effect={mediaEffect(items[0].title, i)} dark={Boolean(dark)} />
         </li>
       ))}
     </ul>

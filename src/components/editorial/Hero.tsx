@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "@/components/ui/SiteLink";
 import { art } from "@/components/ui/art";
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import { HeroVideo } from "@/components/editorial/HeroVideo";
 import type { PageRecord } from "@/content/types";
 
 export type Crumb = { label: string; href?: string };
@@ -34,7 +35,15 @@ function HomeHero({ hero }: { hero: PageRecord["hero"] }) {
     <div className="home-hero on-dark relative isolate flex flex-col overflow-clip bg-teal-950 text-white">
       <div className="hero-recede absolute inset-0 -z-20">
       <div className="hero-drift absolute inset-0">
-        <Image src={image.src} alt="" fill priority sizes="100vw" quality={90} className="hero-image object-cover" style={{ objectPosition: image.position }} />
+        {hero.art === "peaks" ? (
+          <>
+            {/* The film's own first frame, so the poster and the video match. */}
+            <Image src="/video/hero-poster.webp" alt="" fill priority unoptimized sizes="100vw" className="hero-image object-cover" style={{ objectPosition: "50% 60%" }} />
+            <HeroVideo src="/video/hero.mp4" />
+          </>
+        ) : (
+          <Image src={image.src} alt="" fill priority sizes="100vw" quality={90} className="hero-image object-cover" style={{ objectPosition: image.position }} />
+        )}
       </div>
       </div>
       <div className="home-shade absolute inset-0 -z-10" />

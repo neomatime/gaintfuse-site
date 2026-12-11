@@ -95,7 +95,7 @@ test.describe("desktop", () => {
 
   test("pictures emerge and recede with the scroll, each in its own way", async ({ page }) => {
     await page.goto("/");
-    const cards = page.locator("main li > a[data-media]");
+    const cards = page.locator("main li [data-media]");
     const effects = await cards.evaluateAll((all) => all.map((a) => a.getAttribute("data-media")));
     expect(effects.length).toBeGreaterThanOrEqual(4);
     expect(new Set(effects.slice(0, 4)).size).toBe(4);
