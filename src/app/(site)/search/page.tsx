@@ -31,13 +31,13 @@ export default async function SearchPage({ searchParams }: Props) {
       <Hero hero={page.hero} crumbs={[{ label: "Home", href: "/" }, { label: "Search" }]} />
       <ProvisionalNote />
       <div className="site-container section-pad">
-        <Form action="/search" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end">
-          <label className="flex-1 text-sm font-semibold">
-            Search terms
-            <input key={query} type="search" name="q" defaultValue={query} maxLength={MAX_QUERY} className="mt-2 block min-h-12 w-full rounded-sm border border-muted bg-white px-4 text-base font-normal" />
-          </label>
+        <Form action="/search" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-8">
+          <div className="field flex-1">
+            <input key={query} id="search-terms" type="search" name="q" defaultValue={query} placeholder=" " maxLength={MAX_QUERY} autoComplete="off" />
+            <label htmlFor="search-terms">Search terms</label>
+          </div>
           <div className="sm:w-64">
-            <Select key={category ?? "all"} id="search-section" name="category" label="Section" defaultValue={category ?? ""} options={[{ value: "", label: "All sections" }, ...categories.map((c) => ({ value: c, label: c }))]} />
+            <Select variant="line" key={category ?? "all"} id="search-section" name="category" label="Section" defaultValue={category ?? ""} options={[{ value: "", label: "All sections" }, ...categories.map((c) => ({ value: c, label: c }))]} />
           </div>
           <button type="submit" className="button cursor-pointer justify-center border-teal-950 bg-teal-950 text-white">
             Search <Search aria-hidden="true" className="size-4" />

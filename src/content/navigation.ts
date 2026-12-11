@@ -4,7 +4,7 @@ export type MenuSection = { id: string; label: string; href: string; intro: stri
 
 export const menuSections: MenuSection[] = [
   {
-    id: "about", label: "About", href: "/about", art: "overlook",
+    id: "about", label: "About", href: "/about", art: "corridor",
     intro: "Who we are, what we stand for and the clients we serve.",
     links: [
       { label: "About Giantfuse", href: "/about" },
@@ -13,7 +13,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    id: "investment-approach", label: "Investment Approach", href: "/investment-approach", art: "summit",
+    id: "investment-approach", label: "Investment Approach", href: "/investment-approach", art: "mist",
     intro: "How we invest, build portfolios and manage risk.",
     links: [
       { label: "Approach Overview", href: "/investment-approach" },
@@ -25,7 +25,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    id: "strategies", label: "Strategies", href: "/strategies", art: "quarry",
+    id: "strategies", label: "Strategies", href: "/strategies", art: "mine",
     intro: "A focused suite of strategies across global markets.",
     links: [
       { label: "Strategies Overview", href: "/strategies" },
@@ -36,7 +36,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    id: "insights", label: "Insights", href: "/insights", art: "markets",
+    id: "insights", label: "Insights", href: "/insights", art: "documents",
     intro: "Our latest thinking on markets, opportunities and long-term trends.",
     links: [
       { label: "Insights Overview", href: "/insights" },
@@ -45,7 +45,7 @@ export const menuSections: MenuSection[] = [
     ],
   },
   {
-    id: "responsibility", label: "Responsibility", href: "/responsibility", art: "energy",
+    id: "responsibility", label: "Responsibility", href: "/responsibility", art: "turbines",
     intro: "Our commitment to responsible investing and lasting impact.",
     links: [
       { label: "Responsibility Overview", href: "/responsibility" },

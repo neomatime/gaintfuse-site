@@ -60,7 +60,7 @@ export const aboutPages: PageRecord[] = [
       {
         type: "band",
         eyebrow: "Our investment focus",
-        art: "overlook",
+        art: "meeting",
         items: [
           { icon: "layers", title: "Diversification", text: "Across asset classes and global markets." },
           { icon: "bars", title: "Value", text: "Investing in quality opportunities." },
@@ -83,7 +83,7 @@ export const aboutPages: PageRecord[] = [
       },
       {
         type: "media",
-        art: "alpine",
+        art: "mist",
         heading: "Who we serve",
         body: ["We partner with sophisticated investors who seek long-term value and strategic access to private market opportunities."],
         checks: ["Institutional Investors", "Family Investment Groups", "Qualified High-Net-Worth Investors"],
@@ -119,7 +119,7 @@ export const aboutPages: PageRecord[] = [
     description: "Partnership, Client Service, Integrity and Excellence: the values that guide Giantfuse Capital Partners.",
     keywords: ["partnership", "client service", "integrity", "excellence"],
     sources: ["N25 p9"],
-    hero: { eyebrow: "Our values", heading: "Our values guide how we invest, partner and create long-term value.", art: "overlook" },
+    hero: { eyebrow: "Our values", heading: "Our values guide how we invest, partner and create long-term value.", art: "executive" },
     sections: [
       {
         type: "split",
@@ -131,10 +131,10 @@ export const aboutPages: PageRecord[] = [
         columns: 2,
         dark: true,
         items: [
-          { icon: "layers", title: "Partnership", text: "A long-term mindset, built on alignment and trust.", art: "clouds" },
-          { icon: "bars", title: "Client Service", text: "A focused, responsive and solutions-led approach.", art: "layers" },
-          { icon: "shield", title: "Integrity", text: "Upholding the highest standards in everything we do.", art: "stone" },
-          { icon: "target", title: "Excellence", text: "A commitment to discipline, rigour and continuous improvement.", art: "dawn" },
+          { icon: "layers", title: "Partnership", text: "A long-term mindset, built on alignment and trust.", art: "meeting" },
+          { icon: "bars", title: "Client Service", text: "A focused, responsive and solutions-led approach.", art: "corridor" },
+          { icon: "shield", title: "Integrity", text: "Upholding the highest standards in everything we do.", art: "facade" },
+          { icon: "target", title: "Excellence", text: "A commitment to discipline, rigour and continuous improvement.", art: "plaza" },
         ],
       },
       { type: "cta", tone: "light", heading: "A values-led partner for a changing world.", link: { label: "Meet our team", href: "/contact" } },
@@ -148,7 +148,7 @@ export const aboutPages: PageRecord[] = [
     description: "Investment solutions for institutional, wealth and retail investors, locally and globally.",
     keywords: ["institutional investors", "wealth", "retail"],
     sources: ["C25 p9"],
-    hero: { eyebrow: "Our clients", heading: "Trusted by investors who share our long-term perspective.", art: "ridge" },
+    hero: { eyebrow: "Our clients", heading: "Trusted by investors who share our long-term perspective.", art: "corridor" },
     sections: [
       {
         type: "split",
@@ -158,9 +158,9 @@ export const aboutPages: PageRecord[] = [
       {
         type: "cards",
         items: [
-          { icon: "handshake", title: "Institutional Investors", text: "Pension funds, insurers, endowments and other long-term investors.", art: "overlook", href: "/contact" },
-          { icon: "users", title: "Wealth Investors", text: "Family offices and high-net-worth individuals.", art: "glass", href: "/contact" },
-          { icon: "target", title: "Individual Investors", text: "Investors seeking diversified, risk-adjusted exposure.", art: "sail", href: "/contact" },
+          { icon: "handshake", title: "Institutional Investors", text: "Pension funds, insurers, endowments and other long-term investors.", art: "plaza", href: "/contact" },
+          { icon: "users", title: "Wealth Investors", text: "Family offices and high-net-worth individuals.", art: "meeting", href: "/contact" },
+          { icon: "target", title: "Individual Investors", text: "Investors seeking diversified, risk-adjusted exposure.", art: "documents", href: "/contact" },
         ],
       },
       {

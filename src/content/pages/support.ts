@@ -23,7 +23,7 @@ export const supportPages: PageRecord[] = [
     keywords: ["enquiry", "email", "address"],
     sources: ["Client screenshot 2026-12-11"],
     provisional: true,
-    hero: { eyebrow: "Contact", heading: "Start a conversation.", intro: "Tell us what you would like to discuss.", art: "ridge" },
+    hero: { eyebrow: "Contact", heading: "Start a conversation.", intro: "Tell us what you would like to discuss.", art: "corridor" },
     sections: [{ type: "contact" }, { type: "office" }],
   },
   {

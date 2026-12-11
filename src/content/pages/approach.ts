@@ -16,7 +16,7 @@ export const approachPages: PageRecord[] = [
       eyebrow,
       heading: "A disciplined approach to long-term value.",
       intro: "Our investment approach combines strategic allocation, active management and robust risk control to deliver consistent, risk-adjusted returns.",
-      art: "clouds",
+      art: "skyline",
       link: { label: "Explore our approach", href: `${base}/philosophy` },
     },
     sections: [
@@ -40,15 +40,15 @@ export const approachPages: PageRecord[] = [
     description: "Quality at a reasonable price, high conviction, diversification and risk awareness.",
     keywords: ["value", "conviction", "quality", "diversification"],
     sources: ["C25 p4", "C25 p5", "C25 p8"],
-    hero: { eyebrow, heading: "Investment Philosophy", intro: "A long-term, value-oriented approach with a focus on quality and risk control.", art: "concrete" },
+    hero: { eyebrow, heading: "Investment Philosophy", intro: "A long-term, value-oriented approach with a focus on quality and risk control.", art: "mist" },
     sections: [
       { type: "split", heading: "Our investment beliefs.", body: ["We invest with conviction, disciplined analysis and a focus on intrinsic value, seeking opportunities that deliver sustainable, risk-adjusted returns."] },
       {
         type: "cards",
         items: [
-          { title: "Quality", text: "Invest in resilient businesses with enduring value.", art: "ridge", href: "/strategies/long-short-equities" },
-          { title: "Conviction", text: "Maintain high conviction through market cycles.", art: "arc", href: `${base}/portfolio-construction` },
-          { title: "Discipline", text: "Apply a consistent, risk-controlled process.", art: "horizon", href: `${base}/risk-management` },
+          { title: "Quality", text: "Invest in resilient businesses with enduring value.", art: "plaza", href: "/strategies/long-short-equities" },
+          { title: "Conviction", text: "Maintain high conviction through market cycles.", art: "facade", href: `${base}/portfolio-construction` },
+          { title: "Discipline", text: "Apply a consistent, risk-controlled process.", art: "executive", href: `${base}/risk-management` },
         ],
       },
     ],
@@ -61,7 +61,7 @@ export const approachPages: PageRecord[] = [
     description: "Setting the foundation: a long-term strategic allocation informed by research.",
     keywords: ["SAA", "allocation", "foundation"],
     sources: ["C25 p7", "C25 p10"],
-    hero: { eyebrow, heading: "Strategic Asset Allocation", intro: "A long-term framework that defines our structural exposure across asset classes.", art: "dawn" },
+    hero: { eyebrow, heading: "Strategic Asset Allocation", intro: "A long-term framework that defines our structural exposure across asset classes.", art: "documents" },
     sections: [
       { type: "split", heading: "The foundation of portfolio outcomes.", body: ["Our strategic asset allocation (SAA) reflects our long-term view of risk, return and diversification across global markets."] },
       {
@@ -79,7 +79,7 @@ export const approachPages: PageRecord[] = [
     description: "Capitalising on near-term market opportunities within a risk-managed framework.",
     keywords: ["TAA", "allocation", "opportunity"],
     sources: ["C25 p7", "C25 p10"],
-    hero: { eyebrow, heading: "Tactical Asset Allocation", intro: "Active, dynamic positioning to capture near-term opportunities.", art: "summit" },
+    hero: { eyebrow, heading: "Tactical Asset Allocation", intro: "Active, dynamic positioning to capture near-term opportunities.", art: "coast" },
     sections: [
       { type: "split", heading: "A flexible and opportunistic approach.", body: ["Our tactical asset allocation (TAA) allows us to adjust portfolio exposures in response to changing market conditions and emerging opportunities."] },
       {
@@ -103,7 +103,7 @@ export const approachPages: PageRecord[] = [
     description: "Combining asset classes and strategies into focused, diversified portfolio solutions.",
     keywords: ["portfolio", "solutions", "ETF"],
     sources: ["C25 p8", "C25 p11", "C25 p12"],
-    hero: { eyebrow, heading: "Portfolio Construction", intro: "Building focused, diversified portfolios designed to deliver consistent returns.", art: "glass" },
+    hero: { eyebrow, heading: "Portfolio Construction", intro: "Building focused, diversified portfolios designed to deliver consistent returns.", art: "meeting" },
     sections: [
       { type: "split", heading: "From conviction to a resilient portfolio.", body: ["We construct portfolios by combining high-conviction investments, diversification and risk management to deliver attractive, long-term outcomes."] },
       {
@@ -125,7 +125,7 @@ export const approachPages: PageRecord[] = [
     description: "Navigating changing markets through a purposeful employment of risk.",
     keywords: ["risk control", "risk assets"],
     sources: ["C25 p4", "C25 p11"],
-    hero: { eyebrow, heading: "Risk Management", intro: "A disciplined framework to identify, measure and manage risk.", art: "cliffs" },
+    hero: { eyebrow, heading: "Risk Management", intro: "A disciplined framework to identify, measure and manage risk.", art: "facade" },
     sections: [
       { type: "split", heading: "Managing risk with purpose.", body: ["We integrate risk management across the investment process to preserve capital, enhance resilience and support consistent, long-term returns."] },
       {

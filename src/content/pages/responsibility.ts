@@ -13,7 +13,7 @@ export const responsibilityPages: PageRecord[] = [
     keywords: ["ESG", "sustainability", "responsible investment"],
     sources: ["C25 p14", "N25 p9"],
     provisional: true,
-    hero: { eyebrow, heading: "Investing for a more sustainable and resilient world.", intro: "Environmental, social and governance factors are tools for identifying investment risk and opportunity.", art: "valleys" },
+    hero: { eyebrow, heading: "Investing for a more sustainable and resilient world.", intro: "Environmental, social and governance factors are tools for identifying investment risk and opportunity.", art: "mist" },
     sections: [
       {
         type: "split",
@@ -23,10 +23,10 @@ export const responsibilityPages: PageRecord[] = [
       {
         type: "cards",
         items: [
-          { title: "ESG & Impact Investing", text: "Five categories of application.", art: "energy", href: `${base}/esg-impact-investing` },
-          { title: "Stewardship & Governance", text: "Oversight, voting and engagement.", art: "curves", href: `${base}/stewardship-governance` },
-          { title: "The Pathway to Net Zero", text: "Stated goals and open questions.", art: "horizon", href: `${base}/net-zero` },
-          { title: "Community Impact", text: "Water and enterprise development.", art: "highlands", href: `${base}/community-impact` },
+          { title: "ESG & Impact Investing", text: "Five categories of application.", art: "turbines", href: `${base}/esg-impact-investing` },
+          { title: "Stewardship & Governance", text: "Oversight, voting and engagement.", art: "meeting", href: `${base}/stewardship-governance` },
+          { title: "The Pathway to Net Zero", text: "Stated goals and open questions.", art: "coast", href: `${base}/net-zero` },
+          { title: "Community Impact", text: "Water and enterprise development.", art: "farm", href: `${base}/community-impact` },
         ],
       },
     ],
@@ -40,7 +40,7 @@ export const responsibilityPages: PageRecord[] = [
     keywords: ["ESG integrated", "impact", "catalyst"],
     sources: ["C25 p14", "N25 p25"],
     provisional: true,
-    hero: { eyebrow, heading: "ESG & Impact Investing", intro: "A spectrum of ways ESG information may inform investment.", art: "energy" },
+    hero: { eyebrow, heading: "ESG & Impact Investing", intro: "A spectrum of ways ESG information may inform investment.", art: "turbines" },
     sections: [
       {
         type: "split",
@@ -60,7 +60,7 @@ export const responsibilityPages: PageRecord[] = [
       },
       {
         type: "media",
-        art: "valleys",
+        art: "farm",
         heading: "Where integration may apply",
         checks: ["Fundamental equity", "Fixed income", "Quantitative investment strategies", "Alternative investments and manager selection"],
       },
@@ -75,7 +75,7 @@ export const responsibilityPages: PageRecord[] = [
     keywords: ["proxy voting", "engagement", "governance"],
     sources: ["N25 pp11–14"],
     provisional: true,
-    hero: { eyebrow, heading: "Stewardship & Governance", intro: "Responsible allocation, management and oversight of capital for long-term value.", art: "glass" },
+    hero: { eyebrow, heading: "Stewardship & Governance", intro: "Responsible allocation, management and oversight of capital for long-term value.", art: "meeting" },
     sections: [
       {
         type: "split",
@@ -92,7 +92,7 @@ export const responsibilityPages: PageRecord[] = [
       },
       {
         type: "media",
-        art: "overlook",
+        art: "plaza",
         heading: "Engagement focus recorded for 2021–2022",
         body: ["Historical focus list. A current list has not been supplied."],
         checks: ["Accelerating the climate transition", "Driving inclusive growth", "Promoting strong corporate governance"],
@@ -109,7 +109,7 @@ export const responsibilityPages: PageRecord[] = [
     keywords: ["climate", "emissions", "2050", "Paris"],
     sources: ["N25 pp4–5"],
     provisional: true,
-    hero: { eyebrow, heading: "The Pathway to Net Zero", intro: "Goals as stated in 2022. Progress against the 2025 milestones has not been verified.", art: "horizon" },
+    hero: { eyebrow, heading: "The Pathway to Net Zero", intro: "Goals as stated in 2022. Progress against the 2025 milestones has not been verified.", art: "coast" },
     sections: [
       {
         type: "split",
@@ -147,7 +147,7 @@ export const responsibilityPages: PageRecord[] = [
     keywords: ["water", "Mafube", "entrepreneurship", "enterprise development"],
     sources: ["N25 pp30, 32"],
     provisional: true,
-    hero: { eyebrow, heading: "Community Impact", intro: "Clean water, enterprise development and giving back to the community.", art: "highlands" },
+    hero: { eyebrow, heading: "Community Impact", intro: "Clean water, enterprise development and giving back to the community.", art: "farm" },
     sections: [
       {
         type: "split",

@@ -41,7 +41,7 @@ export const homePages: PageRecord[] = [
         type: "band",
         eyebrow: "Our investment approach",
         heading: "A flexible, multi-asset approach built on conviction, discipline and risk control.",
-        art: "overlook",
+        art: "meeting",
         items: [
           { icon: "layers", title: "Diversification", text: "A broad opportunity set across global markets and asset classes." },
           { icon: "bars", title: "Value creation", text: "Investing in quality opportunities with a long-term horizon." },
@@ -55,10 +55,10 @@ export const homePages: PageRecord[] = [
         intro: "A diversified set of strategies designed to deliver attractive, risk-adjusted returns across market cycles.",
         link: { label: "Explore strategies", href: "/strategies" },
         items: [
-          { title: "Multi-Strategy", text: "A broad, diversified approach across asset classes.", art: "overlook", href: "/strategies/multi-strategy" },
-          { title: "Long/Short Equities", text: "High-conviction investing with a focused, flexible mandate.", art: "glass", href: "/strategies/long-short-equities" },
-          { title: "Fixed Income", text: "Alternative credit strategies for attractive, risk-adjusted returns.", art: "horizon", href: "/strategies/fixed-income" },
-          { title: "Commodities", text: "Global commodity opportunities driven by structural change.", art: "stone", href: "/strategies/commodities" },
+          { title: "Multi-Strategy", text: "A broad, diversified approach across asset classes.", art: "plaza", href: "/strategies/multi-strategy" },
+          { title: "Long/Short Equities", text: "High-conviction investing with a focused, flexible mandate.", art: "documents", href: "/strategies/long-short-equities" },
+          { title: "Fixed Income", text: "Alternative credit strategies for attractive, risk-adjusted returns.", art: "coast", href: "/strategies/fixed-income" },
+          { title: "Commodities", text: "Global commodity opportunities driven by structural change.", art: "mine", href: "/strategies/commodities" },
         ],
       },
       {
@@ -68,7 +68,7 @@ export const homePages: PageRecord[] = [
             eyebrow: "Responsibility",
             heading: "Investing for a more sustainable and resilient world.",
             link: { label: "Explore our approach", href: "/responsibility" },
-            art: "highlands",
+            art: "mist",
           },
           {
             eyebrow: "Insights",

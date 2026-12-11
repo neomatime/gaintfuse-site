@@ -12,13 +12,13 @@ export const insightPages: PageRecord[] = [
     keywords: ["research", "articles"],
     sources: ["C25 pp4–12", "N25 pp6–19"],
     provisional: true,
-    hero: { eyebrow, heading: "Perspectives that matter.", intro: "Our thinking on investment, sustainability and long-term themes.", art: "horizon" },
+    hero: { eyebrow, heading: "Perspectives that matter.", intro: "Our thinking on investment, sustainability and long-term themes.", art: "corridor" },
     sections: [
       {
         type: "cards",
         items: [
-          { title: "Investment Thinking", text: "Diversification, allocation and philosophy.", art: "markets", href: "/insights/investment-thinking" },
-          { title: "ESG & Sustainability Research", text: "Responsible investment and the transition.", art: "energy", href: "/insights/esg-sustainability" },
+          { title: "Investment Thinking", text: "Diversification, allocation and philosophy.", art: "documents", href: "/insights/investment-thinking" },
+          { title: "ESG & Sustainability Research", text: "Responsible investment and the transition.", art: "turbines", href: "/insights/esg-sustainability" },
         ],
       },
       { type: "articles" },
@@ -32,7 +32,7 @@ export const insightPages: PageRecord[] = [
     description: "Notes on diversification, allocation and investment philosophy.",
     sources: ["C25 pp4–10"],
     provisional: true,
-    hero: { eyebrow, heading: "Investment Thinking", intro: "How we think about diversification, allocation and risk.", art: "dawn" },
+    hero: { eyebrow, heading: "Investment Thinking", intro: "How we think about diversification, allocation and risk.", art: "executive" },
     sections: [{ type: "articles", category: "investment-thinking" }],
   },
   {
@@ -43,7 +43,7 @@ export const insightPages: PageRecord[] = [
     description: "Notes on responsible investment, mining and metals, and the climate transition.",
     sources: ["N25 pp6–19"],
     provisional: true,
-    hero: { eyebrow, heading: "ESG & Sustainability Research", intro: "Responsible investment themes and what remains to be verified.", art: "energy" },
+    hero: { eyebrow, heading: "ESG & Sustainability Research", intro: "Responsible investment themes and what remains to be verified.", art: "turbines" },
     sections: [{ type: "articles", category: "esg-sustainability" }],
   },
 ];

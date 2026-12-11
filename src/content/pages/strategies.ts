@@ -46,17 +46,17 @@ export const strategyPages: PageRecord[] = [
       eyebrow: "Our strategies",
       heading: "A focused suite of investment strategies.",
       intro: "Diversified, conviction-led strategies designed to deliver attractive, risk-adjusted returns across market cycles.",
-      art: "highlands",
+      art: "skyline",
       link: { label: "Explore our strategies", href: "/strategies/multi-strategy" },
     },
     sections: [
       {
         type: "cards",
         items: [
-          { title: "Multi-Strategy", text: "", art: "overlook", href: "/strategies/multi-strategy" },
-          { title: "Long/Short Equities", text: "", art: "glass", href: "/strategies/long-short-equities" },
-          { title: "Fixed Income", text: "", art: "horizon", href: "/strategies/fixed-income" },
-          { title: "Commodities", text: "", art: "stone", href: "/strategies/commodities" },
+          { title: "Multi-Strategy", text: "", art: "plaza", href: "/strategies/multi-strategy" },
+          { title: "Long/Short Equities", text: "", art: "documents", href: "/strategies/long-short-equities" },
+          { title: "Fixed Income", text: "", art: "coast", href: "/strategies/fixed-income" },
+          { title: "Commodities", text: "", art: "mine", href: "/strategies/commodities" },
         ],
       },
       {
@@ -71,8 +71,8 @@ export const strategyPages: PageRecord[] = [
   strategy({
     slug: "multi-strategy",
     title: "Multi-Strategy",
-    art: "overlook",
-    strip: "ridge",
+    art: "plaza",
+    strip: "facade",
     intro: "A broad, diversified investment strategy designed to deliver consistent, risk-adjusted returns.",
     description: "An unconstrained, multi-strategy approach across asset classes.",
     keywords: ["multi-asset","unconstrained"],
@@ -88,8 +88,8 @@ export const strategyPages: PageRecord[] = [
   strategy({
     slug: "long-short-equities",
     title: "Long/Short Equities",
-    art: "glass",
-    strip: "dawn",
+    art: "documents",
+    strip: "executive",
     intro: "A high-conviction, actively managed strategy that seeks to generate alpha through long and short positions.",
     description: "A high-conviction, actively managed equity strategy.",
     keywords: ["equities","shares"],
@@ -105,8 +105,8 @@ export const strategyPages: PageRecord[] = [
   strategy({
     slug: "fixed-income",
     title: "Fixed Income",
-    art: "layers",
-    strip: "horizon",
+    art: "coast",
+    strip: "mist",
     intro: "An alternative credit strategy that seeks to provide attractive total returns, including a high level of current income and capital appreciation.",
     description: "Alternative credit in semi-liquid and event-driven opportunities.",
     keywords: ["credit","bonds","income","sovereign debt"],
@@ -122,8 +122,8 @@ export const strategyPages: PageRecord[] = [
   strategy({
     slug: "commodities",
     title: "Commodities",
-    art: "quarry",
-    strip: "mine",
+    art: "mine",
+    strip: "farm",
     intro: "A global commodities strategy that seeks to generate attractive returns by leveraging our team’s market expertise and global presence.",
     description: "Commodity positions across energy, agriculture and metals.",
     keywords: ["energy","agriculture","metals","resources"],
