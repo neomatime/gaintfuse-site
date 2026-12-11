@@ -60,9 +60,9 @@
   }
   .eyebrow::before {
     content: "";
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-ember);
     flex: none;
   }
   .display {

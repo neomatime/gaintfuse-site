@@ -20,7 +20,7 @@ export function Profile({ eyebrow, heading, body, facts }: { eyebrow: string; he
             <p className="text-3xl leading-none font-extralight tracking-tight sm:text-4xl">{fact.title}</p>
             <p className="mt-3 text-xs tracking-[0.14em] text-white/70 uppercase">{fact.text}</p>
             <span aria-hidden="true" className="mt-5 block h-px bg-white/20">
-              <span className="block h-px w-10 bg-accent-light transition-all duration-700 ease-(--ease-entrance) group-hover:w-full" />
+              <span className="block h-0.5 w-10 bg-ember transition-all duration-700 ease-(--ease-entrance) group-hover:w-full" />
             </span>
           </li>
         ))}

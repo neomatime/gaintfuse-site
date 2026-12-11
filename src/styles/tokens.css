@@ -6,6 +6,9 @@
   --color-teal-900: #0b343b;
   --color-accent: #007f8a;
   --color-accent-light: #37c5c6;
+  /* Ember: a warm orange taken from the sunlit ridgelines in the photography. Accent only, in small doses. */
+  --color-ember: #e3994f;
+  --color-ember-deep: #a85a16;
   --color-focus-dark: #7ce5e4;
   --color-paper: #f5f3ef;
   --color-white: #ffffff;
