@@ -161,11 +161,11 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                     <Link
                       href={link.href}
                       aria-current={pathname === link.href ? "page" : undefined}
-                      className="group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-accent-light hover:text-accent-light"
+                      className="menu-link group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-accent-light hover:text-accent-light"
                       onClick={() => show(null)}
                     >
                       {link.label}
-                      <ArrowRight aria-hidden="true" className="size-4 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
                     </Link>
                   </li>
                 ))}
