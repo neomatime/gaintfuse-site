@@ -162,7 +162,7 @@ function Card({ item, compact, effect }: { item: Item; compact: boolean; effect:
       {item.href && <ArrowRight aria-hidden="true" className="mt-4 size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />}
     </>
   );
-  const classes = `on-dark image-zoom group relative isolate flex flex-col justify-end overflow-clip rounded-sm media-backed p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
+  const classes = `on-dark image-zoom group relative isolate flex flex-col justify-end overflow-clip rounded-sm p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
   return item.href ? (
     <Link href={item.href} {...effect} className={classes}>{body}</Link>
   ) : (
@@ -276,7 +276,7 @@ function Feature({ panels }: Of<"feature">) {
   return (
     <div className="grid lg:grid-cols-[3fr_2fr]">
       {panels.map((panel, i) => (
-        <div key={panel.heading} {...(panel.art ? mediaEffect(panel.heading, i) : {})} className={`image-zoom relative isolate flex min-h-72 flex-col justify-center overflow-clip px-(--gutter) py-12 ${panel.art ? "on-dark media-backed text-white" : "bg-paper lg:px-16"}`}>
+        <div key={panel.heading} {...(panel.art ? mediaEffect(panel.heading, i) : {})} className={`image-zoom relative isolate flex min-h-72 flex-col justify-center overflow-clip px-(--gutter) py-12 ${panel.art ? "on-dark text-white" : "bg-paper lg:px-16"}`}>
           {panel.art && (
             <>
               <Fill name={panel.art} sizes="(min-width: 64rem) 60vw, 100vw" className="-z-20" />
