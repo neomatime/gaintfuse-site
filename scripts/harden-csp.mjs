@@ -7,7 +7,10 @@ import { join } from "node:path";
 
 const root = ".next/server/app";
 const files = readdirSync(root, { recursive: true }).filter((f) => String(f).endsWith(".html"));
-if (files.length === 0) throw new Error("harden-csp: no prerendered pages found.");
+if (files.length === 0) {
+  const listing = (dir) => { try { return readdirSync(dir).slice(0, 30).join(", "); } catch { return "(missing)"; } };
+  throw new Error(`harden-csp: no prerendered pages found. .next: [${listing(".next")}] .next/server: [${listing(".next/server")}] .next/server/app: [${listing(root)}] cwd: ${process.cwd()}`);
+}
 
 for (const file of files) {
   const path = join(root, String(file));
