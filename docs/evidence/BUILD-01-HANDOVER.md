@@ -35,7 +35,9 @@ Performance (mobile 390px, unthrottled lab): home JS 176 KiB, CSS 12, fonts 48, 
 
 Accessibility: axe reports no violations on audited routes. This is not a WCAG 2.2 AA conformance claim; manual keyboard, screen reader and zoom testing is outstanding.
 
-Not executed: field performance, manual accessibility, cross-browser beyond Edge, Firefox (scroll-driven effects degrade to static images), real-device testing, CI run (workflow written, not yet run on GitHub).
+Not executed: field performance, manual accessibility, cross-browser beyond Edge, Firefox (scroll-driven effects degrade to static images), real-device testing.
+
+CI: GitHub Actions run 48841954530 passed on 11 December 2026 (lint, typecheck, unit, secret scan, audit, build, e2e on Linux with Chromium). Branch protection and protected review are not configured.
 
 ## 5. Governance
 
