@@ -123,11 +123,11 @@
     background-size: 100% 100%;
     color: var(--color-teal-950);
   }
-  /* Navigation call to action: lit teal at rest, the same slow ember sweep as the buttons on hover. */
+  /* Navigation call to action: ember at rest, the lit teal sweeps in slowly on hover. */
   .nav-cta {
-    border: 1px solid var(--color-accent-light);
-    background-color: var(--color-accent-light);
-    background-image: linear-gradient(var(--color-ember), var(--color-ember));
+    border: 1px solid var(--color-ember);
+    background-color: var(--color-ember);
+    background-image: linear-gradient(var(--color-accent-light), var(--color-accent-light));
     background-repeat: no-repeat;
     background-size: 0% 100%;
     color: var(--color-teal-950);
@@ -135,7 +135,7 @@
   }
   .nav-cta:hover {
     background-size: 100% 100%;
-    border-color: var(--color-ember);
+    border-color: var(--color-accent-light);
   }
   /* Light-surface variants: same ember sweep, with a teal outline at rest. */
   .button-accent {
@@ -390,8 +390,13 @@
   }
 
   .menu-panel {
-    transform-origin: top center;
-    animation: menu-in 0.32s var(--ease-entrance);
+    animation: menu-grow 0.6s var(--ease-cinematic) both;
+  }
+  .menu-scrim {
+    animation: fade-in 0.5s var(--ease-entrance) both;
+  }
+  .menu-content {
+    animation: fade-in 0.4s var(--ease-entrance) both;
   }
   .menu-panel li {
     animation: rise 0.6s var(--ease-entrance) both;
@@ -531,6 +536,8 @@
     display: grid;
     place-items: center;
     background: var(--color-white);
+    /* Decorative only: it must never swallow a click, even if its fade is delayed. */
+    pointer-events: none;
     animation: splash-out 0.6s var(--ease-exit) 1s forwards;
   }
   .pulse-mark {
@@ -578,8 +585,9 @@
 @keyframes header-lift {
   to { box-shadow: 0 14px 30px -22px rgb(5 39 45 / 0.45); }
 }
-@keyframes menu-in {
-  from { opacity: 0; transform: translateY(-8px) scaleY(0.98); }
+@keyframes menu-grow {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
 }
 @keyframes dropdown-in {
   from { opacity: 0; transform: translateY(-4px) scale(0.98); }

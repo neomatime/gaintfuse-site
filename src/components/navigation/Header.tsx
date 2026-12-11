@@ -64,7 +64,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
   // Hover may have just opened the panel; a click straight after must not close it again.
   const toggle = (id: string, at: number) => show(open === id && at - openedAt.current > 350 ? null : id);
 
-  const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap text-white/90 uppercase transition-colors hover:text-white";
+  const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap text-white/90 uppercase transition-[color,opacity] hover:text-white";
   const underline = (active: boolean) =>
     `after:absolute after:top-4 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent-light after:shadow-[0_0_10px_2px_rgb(55_197_198/0.7)] after:transition-all after:duration-500 ${active ? "after:scale-100 after:opacity-100" : "after:scale-0 after:opacity-0 hover:after:scale-100 hover:after:opacity-70"}`;
 
@@ -86,7 +86,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
               <li key={section.id} className="flex items-center gap-0.5" onPointerEnter={(event) => hover(event, section.id, 120)}>
                 <Link
                   href={section.href}
-                  className={`${navLink} ${underline(open === section.id || (!open && within(pathname, section.href)))}`}
+                  className={`${navLink} ${underline(open === section.id || (!open && within(pathname, section.href)))} ${open && open !== section.id ? "opacity-70" : ""}`}
                   aria-current={within(pathname, section.href) ? (pathname === section.href ? "page" : "true") : undefined}
                   onClick={() => show(null)}
                 >
@@ -135,48 +135,48 @@ export function Header({ logo, sections, contact, access, search }: Props) {
         </div>
       </div>
 
-      {sections.map((section) =>
-        open === section.id ? (
-          <div
-            key={section.id}
-            id={`menu-${section.id}`}
-            className="menu-panel on-dark absolute inset-x-0 top-full hidden overflow-hidden border-t border-white/10 bg-teal-950 text-white nav:block"
-            onPointerEnter={() => window.clearTimeout(timer.current)}
-          >
-            <div className="absolute inset-y-0 right-0 w-[34%]">
-              <Image src={art[section.art].src} alt="" fill sizes="34vw" className="object-cover" style={{ objectPosition: art[section.art].position }} />
-              <div className="absolute inset-0 bg-linear-to-r from-teal-950 via-teal-950/30 to-transparent" />
-            </div>
-            <div className="site-container relative grid grid-cols-[minmax(0,17rem)_minmax(0,1fr)] py-9">
-              <div className="border-r border-white/25 pr-8">
-                <p className="text-[2.125rem] leading-[1.1] font-light tracking-tight">{section.label}</p>
-                <p className="mt-3 text-sm text-white/85">{section.intro}</p>
+      {/* The bar grows downward: one surface, one background, the page dims behind it. */}
+      {open && <div aria-hidden="true" className="menu-scrim pointer-events-none absolute inset-x-0 top-full hidden h-dvh bg-teal-975/55 nav:block" />}
+      {open && (
+        <div className="menu-panel on-dark absolute inset-x-0 top-full hidden overflow-hidden border-t border-white/10 bg-teal-900 text-white shadow-[0_30px_50px_-30px_rgb(0_0_0/0.6)] nav:block" onPointerEnter={() => window.clearTimeout(timer.current)}>
+          {sections.map((section) =>
+            open === section.id ? (
+              <div key={section.id} id={`menu-${section.id}`} className="menu-content relative">
+                <div className="absolute inset-y-0 right-0 w-[34%]">
+                  <Image src={art[section.art].src} alt="" fill sizes="34vw" className="object-cover" style={{ objectPosition: art[section.art].position }} />
+                  <div className="absolute inset-0 bg-linear-to-r from-teal-900 via-teal-900/30 to-transparent" />
+                </div>
+                <div className="site-container relative grid grid-cols-[minmax(0,17rem)_minmax(0,1fr)] py-9">
+                  <div className="border-r border-white/25 pr-8">
+                    <p className="text-[2.125rem] leading-[1.1] font-light tracking-tight">{section.label}</p>
+                    <p className="mt-3 text-sm text-white/85">{section.intro}</p>
+                  </div>
+                  <ul
+                    className={`grid content-start gap-x-14 pl-10 ${section.links.length > 3 ? "w-[40rem] grid-flow-col grid-cols-2" : "w-[20rem] grid-cols-1"}`}
+                    style={section.links.length > 3 ? { gridTemplateRows: `repeat(${Math.ceil(section.links.length / 2)}, auto)` } : undefined}
+                  >
+                    {section.links.map((link) => (
+                      <li key={link.href} className="border-b border-white/15">
+                        <Link
+                          href={link.href}
+                          aria-current={pathname === link.href ? "page" : undefined}
+                          className="menu-link group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-accent-light hover:text-accent-light"
+                          onClick={() => show(null)}
+                        >
+                          {link.label}
+                          <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <ul
-                className={`grid content-start gap-x-14 pl-10 ${section.links.length > 3 ? "w-[40rem] grid-flow-col grid-cols-2" : "w-[20rem] grid-cols-1"}`}
-                style={section.links.length > 3 ? { gridTemplateRows: `repeat(${Math.ceil(section.links.length / 2)}, auto)` } : undefined}
-              >
-                {section.links.map((link) => (
-                  <li key={link.href} className="border-b border-white/15">
-                    <Link
-                      href={link.href}
-                      aria-current={pathname === link.href ? "page" : undefined}
-                      className="menu-link group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-accent-light hover:text-accent-light"
-                      onClick={() => show(null)}
-                    >
-                      {link.label}
-                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : (
-          // Keeps aria-controls pointing at a real element while the panel is closed.
-          <div key={section.id} id={`menu-${section.id}`} hidden />
-        ),
+            ) : null,
+          )}
+        </div>
       )}
+      {/* Keeps aria-controls pointing at a real element while a panel is closed. */}
+      {sections.map((section) => open !== section.id && <div key={section.id} id={`menu-${section.id}`} hidden />)}
 
       <dialog ref={drawer} aria-label="Site navigation" className="drawer on-dark m-0 ml-auto h-dvh max-h-dvh w-full max-w-md overflow-y-auto bg-teal-950 p-0 text-white">
         <div className="flex h-18 items-center justify-between border-b border-white/15 px-5">
