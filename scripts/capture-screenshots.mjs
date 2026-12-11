@@ -7,7 +7,7 @@ const base = process.env.BASE_URL ?? "http://127.0.0.1:3217";
 const out = process.env.OUT_DIR ?? "docs/evidence/screenshots";
 const routes = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["/", "/about", "/about/values", "/investment-approach", "/investment-approach/strategic-asset-allocation", "/strategies", "/strategies/fixed-income", "/insights", "/insights/raising-the-bar-for-diversification", "/responsibility", "/contact", "/investor-access", "/search?q=risk", "/privacy-policy", "/this-page-does-not-exist"];
+  : ["/", "/about", "/about/values", "/investment-approach", "/investment-approach/strategic-asset-allocation", "/strategies", "/strategies/multi-strategy", "/strategies/fixed-income", "/insights", "/insights/raising-the-bar-for-diversification", "/responsibility", "/contact", "/investor-access", "/search?q=risk", "/privacy-policy", "/this-page-does-not-exist"];
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 
 mkdirSync(out, { recursive: true });
@@ -51,6 +51,21 @@ for (const [label, viewport] of Object.entries(viewports)) {
     await page.getByRole("button", { name: "Open navigation" }).click();
     await page.locator("dialog summary").first().click();
     await page.screenshot({ path: `${out}/mobile-drawer.jpg`, type: "jpeg", quality: 80 });
+  }
+  await context.close();
+}
+
+// The home page's scroll sequence needs motion on: hero text fades, About covers the hero, the performance band covers About.
+{
+  const context = await browser.newContext({ viewport: viewports.desktop });
+  const page = await context.newPage();
+  await page.goto(base + "/", { waitUntil: "load" });
+  await page.waitForTimeout(3500);
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+  for (const y of [0, 180, 420, 700, 1100, 1500]) {
+    await page.evaluate((top) => scrollTo(0, top), y);
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: `${out}/desktop-home-scroll-${String(y).padStart(4, "0")}.jpg`, type: "jpeg", quality: 80 });
   }
   await context.close();
 }
