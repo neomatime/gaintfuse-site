@@ -123,7 +123,8 @@ test.describe("desktop", () => {
     await page.goto("/insights");
     const result = await page.evaluate(() => ({
       animated: document.getAnimations().filter((a) => ((a as CSSAnimation).animationName ?? "").startsWith("media-")).length,
-      hidden: document.querySelectorAll('[data-motion="out"]').length,
+      // The page's own content; the shared footer keeps its own reveal and sits outside the Insights layout.
+      hidden: document.querySelectorAll('main [data-motion="out"]').length,
     }));
     expect(result).toEqual({ animated: 0, hidden: 0 });
   });

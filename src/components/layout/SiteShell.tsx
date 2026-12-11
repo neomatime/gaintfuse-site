@@ -6,7 +6,6 @@ import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
 import { Header } from "@/components/navigation/Header";
 import { Logo } from "@/components/ui/Logo";
-import { siteConfig } from "@/config/site";
 import { getNavigation } from "@/lib/content";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -31,8 +30,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
             )}
             <AnnouncementTicker items={nav.announcement ? [{ text: nav.announcement, href: "/investment-approach", mobileOnly: true }, ...nav.ticker] : nav.ticker} />
             <div className="flex shrink-0 items-center gap-5">
-              {!siteConfig.production && (
-                <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-ember uppercase">Review draft</span>
+              {nav.contact && (
+                <Link href="/contact" className="flex min-h-10 items-center text-[0.6875rem] font-semibold tracking-[0.08em] text-ember uppercase transition-colors hover:text-white">
+                  Contact us
+                </Link>
               )}
               {nav.access && (
                 <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
