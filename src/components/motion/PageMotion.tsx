@@ -39,14 +39,27 @@ function countUp(element: HTMLElement) {
 export function ScrollReveal() {
   const pathname = usePathname();
 
+  // Sections that pin under the header need its real height, which changes with the screen.
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    if (!header) return;
+    const set = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    set();
+    const observer = new ResizeObserver(set);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = new Map<HTMLElement, number>();
     // Pages marked data-steady (Insights) keep everything still: no reveals, no counting.
     const live = (el: Element) => !el.closest("[data-steady]");
-    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => live(el) && targets.set(el, 0));
+    // Sections that slide over the home hero arrive complete rather than fading in as they rise.
+    const reveals = (el: Element) => live(el) && !el.closest(".home-cover");
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => reveals(el) && targets.set(el, 0));
     document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((parent) => {
-      if (!live(parent)) return;
+      if (!reveals(parent)) return;
       Array.from(parent.children).forEach((child, i) => targets.set(child as HTMLElement, Math.min(i, 6) * STAGGER_MS));
     });
 

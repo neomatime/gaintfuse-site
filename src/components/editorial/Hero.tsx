@@ -47,7 +47,7 @@ function HomeHero({ hero }: { hero: PageRecord["hero"] }) {
       </div>
       </div>
       <div className="home-shade absolute inset-0 -z-10" />
-      <div className="site-container flex flex-1 items-center py-14">
+      <div className="hero-text site-container flex flex-1 items-center py-14">
         <div className="hero-copy">
           {hero.eyebrow && <p className="eyebrow text-accent-light">{hero.eyebrow}</p>}
           <h1 className="display mt-5">
@@ -62,7 +62,7 @@ function HomeHero({ hero }: { hero: PageRecord["hero"] }) {
         </div>
       </div>
       {hero.rail && (
-        <nav aria-label="Strategies at a glance" className="site-container pb-6">
+        <nav aria-label="Strategies at a glance" className="hero-text site-container pb-6">
           <ol data-stagger className="hero-rail grid sm:grid-cols-3">
             {hero.rail.map((item, i) => (
               <li key={item.href}>

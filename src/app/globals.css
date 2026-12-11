@@ -705,3 +705,60 @@
     radial-gradient(40rem 22rem at 100% 0%, rgb(55 197 198 / 0.16), transparent 70%),
     radial-gradient(30rem 20rem at 0% 100%, rgb(0 127 138 / 0.2), transparent 70%);
 }
+
+/* Home: the hero pins, its copy fades, then the first section covers it while the film zooms, and the
+   second section covers the first. Wrappers carry the layout (unlayered, so they win over utilities). */
+:root {
+  --header-h: 9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .home-pin {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 0;
+      height: calc(100svh - var(--header-h));
+      min-height: 34rem;
+    }
+    .home-pin > .home-hero {
+      height: 100%;
+      min-height: 0;
+      max-height: none;
+    }
+    /* Empty scroll distance in which only the hero's copy leaves. */
+    .home-runway {
+      height: 42svh;
+    }
+    .home-cover {
+      position: relative;
+      z-index: 1;
+      background: var(--color-paper);
+    }
+    .home-cover-pin {
+      position: sticky;
+      top: var(--header-h);
+    }
+    .home-cover-top {
+      z-index: 2;
+    }
+    .hero-text {
+      animation: hero-text-away linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 34svh;
+    }
+    /* The film zooms on tablets and up; on phones the sections still cover it. */
+    @media (min-width: 48rem) {
+      .home-hero .hero-recede {
+        animation: hero-zoom linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 140svh;
+      }
+    }
+  }
+}
+@keyframes hero-text-away {
+  to { opacity: 0; transform: translateY(-3.5rem); filter: blur(10px); }
+}
+@keyframes hero-zoom {
+  to { transform: scale(1.35); }
+}

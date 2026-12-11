@@ -27,11 +27,38 @@ export function ContentPage({ route }: { route: string }) {
   if (!page) notFound();
   return (
     <>
-      <Hero hero={page.hero} crumbs={page.provisional ? crumbsFor(route, page.label) : undefined} home={route === "/"} />
-      {page.provisional && <ProvisionalNote />}
-      {page.sections.map((section, i) => (
-        <RenderSection key={`${section.type}-${i}`} section={section} />
-      ))}
+      {route === "/" ? (
+        <>
+          {/*
+            Home: the hero stays pinned under the header. Its copy fades away, then the first section
+            slides up over it while the film zooms, and the second section slides over the first.
+            The wrappers carry the layout so the sections themselves are unchanged; without scroll-driven
+            animation support, or with reduced motion, they are plain blocks and the page scrolls normally.
+          */}
+          <div className="home-stack">
+            <div className="home-pin">
+              <Hero hero={page.hero} home />
+            </div>
+            <div className="home-runway" aria-hidden="true" />
+            {page.sections.slice(0, 2).map((section, i) => (
+              <div key={`${section.type}-${i}`} className={i === 0 ? "home-cover home-cover-pin" : "home-cover home-cover-top"}>
+                <RenderSection section={section} />
+              </div>
+            ))}
+          </div>
+          {page.sections.slice(2).map((section, i) => (
+            <RenderSection key={`${section.type}-${i + 2}`} section={section} />
+          ))}
+        </>
+      ) : (
+        <>
+          <Hero hero={page.hero} crumbs={page.provisional ? crumbsFor(route, page.label) : undefined} />
+          {page.provisional && <ProvisionalNote />}
+          {page.sections.map((section, i) => (
+            <RenderSection key={`${section.type}-${i}`} section={section} />
+          ))}
+        </>
+      )}
     </>
   );
 }
