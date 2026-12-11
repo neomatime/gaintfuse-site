@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SiteLink";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
 import { Header } from "@/components/navigation/Header";
 import { Logo } from "@/components/ui/Logo";
@@ -21,13 +22,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="on-dark bg-teal-975 text-white">
           <div className="mx-auto flex min-h-10 max-w-(--container-max) items-center justify-between gap-4 px-5 text-xs nav:px-10 2xl:px-14">
             {nav.announcement ? (
-              <Link href="/investment-approach" className="flex min-h-10 items-center gap-3">
+              <Link href="/investment-approach" className="ticker-fixed min-h-10 items-center gap-3 md:shrink-0">
                 {nav.announcement}
                 <ArrowRight aria-hidden="true" className="hidden size-3.5 shrink-0 sm:block" />
               </Link>
             ) : (
               <span />
             )}
+            <AnnouncementTicker items={nav.announcement ? [{ text: nav.announcement, href: "/investment-approach", mobileOnly: true }, ...nav.ticker] : nav.ticker} />
             <div className="flex shrink-0 items-center gap-5">
               {!siteConfig.production && (
                 <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-ember uppercase">Review draft</span>

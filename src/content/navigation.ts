@@ -66,4 +66,17 @@ export const legalLinks: Link[] = [
 export const chrome = {
   id: "site-chrome",
   announcement: "A long-term investment partner for a changing world.",
+  /**
+   * Lines that run across the announcement bar. Every line repeats wording already on the pages it
+   * links to (about, values, clients, strategies, responsibility, company details): nothing here is
+   * new copy, so nothing needs separate approval beyond those pages.
+   */
+  ticker: [
+    { text: "An alternative investment and asset management firm focused on diversification, value and risk control.", href: "/about" },
+    { label: "Our values", text: "Partnership · Client Service · Integrity · Excellence", href: "/about/our-values" },
+    { label: "Our strategies", text: "Multi-Strategy · Long/Short Equities · Fixed Income · Commodities", href: "/strategies" },
+    { label: "Who we serve", text: "Institutional Investors · Family Investment Groups · Qualified High-Net-Worth Investors", href: "/about/our-clients" },
+    { text: "Investing for a more sustainable and resilient world.", href: "/responsibility" },
+    { label: "Sandton, Johannesburg", text: "Monday – Friday, 08:30 – 17:00 SAST", href: "/contact" },
+  ] as { label?: string; text: string; href: string }[],
 };

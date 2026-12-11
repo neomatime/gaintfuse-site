@@ -31,6 +31,7 @@ const routeVisible = (href: string) => getPage(href) !== null;
 export function getNavigation() {
   return {
     announcement: visible(chrome) ? chrome.announcement : null,
+    ticker: visible(chrome) ? chrome.ticker.filter((t) => routeVisible(t.href)) : [],
     sections: menuSections
       .map((s) => ({ ...s, links: s.links.filter((l) => routeVisible(l.href)) }))
       .filter((s) => s.links.length > 0),

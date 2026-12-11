@@ -318,6 +318,39 @@
     background-size: 100% 1px;
   }
 
+  /* Announcement bar: the positioning line stays put beside a slowly scrolling strip of highlights.
+     Below the tablet width the strip carries the line itself; with reduced motion the strip is
+     replaced by the static line. */
+  .ticker-fixed {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .ticker-fixed {
+      display: flex;
+    }
+  }
+  .ticker-viewport {
+    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 110s linear infinite;
+  }
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track,
+  .ticker[data-paused="true"] .ticker-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker {
+      display: none;
+    }
+    .ticker-fixed {
+      display: flex;
+    }
+  }
+
   /* Sticky header gains depth once the page has moved under it. */
   .site-header {
     view-transition-name: site-header;
@@ -532,6 +565,9 @@
 @keyframes icon-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-0.6rem); }
+}
+@keyframes ticker-scroll {
+  to { transform: translateX(-50%); }
 }
 @keyframes hero-drift {
   to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); }

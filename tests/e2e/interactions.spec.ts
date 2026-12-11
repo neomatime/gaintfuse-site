@@ -18,7 +18,7 @@ test.describe("desktop", () => {
     await page.mouse.click(700, 850);
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
     await trigger.click();
-    await page.getByRole("link", { name: "Commodities" }).first().click();
+    await page.getByRole("banner").getByRole("link", { name: "Commodities" }).first().click();
     await expect(page).toHaveURL(/strategies\/commodities$/);
     await expect(page.getByRole("button", { name: "Strategies menu" })).toHaveAttribute("aria-expanded", "false");
   });
