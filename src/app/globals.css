@@ -511,7 +511,7 @@
     aspect-ratio: 432 / 330;
     flex-shrink: 0;
     background-color: var(--color-white);
-    mask: url("/brand/logo-icon.png") center / contain no-repeat;
+    mask: url("/brand/logo-icon-mask.webp") center / contain no-repeat;
     transition: background-color 0.9s var(--ease-cinematic);
   }
   .footer-icon:hover {

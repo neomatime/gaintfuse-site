@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   metadataBase: siteConfig.origin ? new URL(siteConfig.origin) : undefined,
   robots: siteConfig.production ? undefined : { index: false, follow: false },
-  icons: { icon: "/brand/logo-icon.png" },
+  icons: { icon: "/brand/logo-icon-favicon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#05272d" };
