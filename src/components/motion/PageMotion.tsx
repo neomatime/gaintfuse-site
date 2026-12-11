@@ -42,8 +42,11 @@ export function ScrollReveal() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const targets = new Map<HTMLElement, number>();
-    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => targets.set(el, 0));
+    // Pages marked data-steady (Insights) keep everything still: no reveals, no counting.
+    const live = (el: Element) => !el.closest("[data-steady]");
+    document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => live(el) && targets.set(el, 0));
     document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((parent) => {
+      if (!live(parent)) return;
       Array.from(parent.children).forEach((child, i) => targets.set(child as HTMLElement, Math.min(i, 6) * STAGGER_MS));
     });
 
@@ -76,7 +79,7 @@ export function ScrollReveal() {
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
-    document.querySelectorAll("[data-count]").forEach((el) => counters.observe(el));
+    document.querySelectorAll("[data-count]").forEach((el) => live(el) && counters.observe(el));
 
     targets.forEach((_, el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;

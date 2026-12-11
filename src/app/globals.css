@@ -522,8 +522,8 @@
 }
 
 /*
- * Scroll-driven pictures: each emerges as it scrolls into view and recedes as it leaves, reversing
- * with the scroll. Native scroll timelines, so no script. Browsers without them, and visitors who
+ * Scroll-driven pictures: each one is shown whole as soon as it is on screen and only recedes as it
+ * scrolls out of view, reversing with the scroll. Native scroll timelines, so no script. Browsers without them, and visitors who
  * prefer reduced motion, simply see the pictures. Frames and their ancestors use overflow: clip,
  * because overflow: hidden would capture the timeline.
  */
@@ -537,7 +537,7 @@
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --media;
-      animation-range: cover var(--media-shift, 0%) cover 100%;
+      animation-range: exit var(--media-shift, 0%) exit 100%;
     }
     [data-media="wipe-right"] img { animation-name: media-wipe-right; }
     [data-media="wipe-left"] img { animation-name: media-wipe-left; }
@@ -550,7 +550,7 @@
     [data-media] > :not(img) {
       animation: media-fade linear both;
       animation-timeline: --media;
-      animation-range: cover var(--media-shift, 0%) cover 100%;
+      animation-range: exit var(--media-shift, 0%) exit 100%;
     }
 
     /* Heroes are already on screen, so they only drift away as you leave them. */
@@ -563,42 +563,42 @@
 }
 
 @keyframes media-wipe-right {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); clip-path: inset(0 100% 0 0); transform: scale(1.22); opacity: 1; }
-  56%, 76% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
+  0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); clip-path: inset(0 0 0 70%); transform: scale(1.1); opacity: 0.2; }
 }
 @keyframes media-wipe-left {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); clip-path: inset(0 0 0 100%); transform: scale(1.22); opacity: 1; }
-  56%, 76% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
+  0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); clip-path: inset(0 70% 0 0); transform: scale(1.1); opacity: 0.2; }
 }
 @keyframes media-rise {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); clip-path: inset(100% 0 0 0); transform: translateY(14%) scale(1.15); opacity: 1; }
-  56%, 76% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
+  0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); clip-path: inset(0 0 65% 0); transform: translateY(-8%) scale(1.1); opacity: 0.2; }
 }
 @keyframes media-drop {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); clip-path: inset(0 0 100% 0); transform: translateY(-14%) scale(1.18); opacity: 1; }
-  56%, 76% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
+  0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); transform: translateY(12%) scale(1.14); opacity: 0; }
 }
 @keyframes media-iris {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); clip-path: inset(34% 34% 34% 34%); transform: scale(1.35); opacity: 0; }
-  56%, 74% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
+  0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); clip-path: inset(22%); transform: scale(1.12); opacity: 0; }
 }
 @keyframes media-zoom {
-  0% { animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); filter: blur(10px) brightness(0.45); transform: scale(1.45); opacity: 0; }
-  56%, 74% { filter: none; transform: none; opacity: 1; }
+  0%, 24% { filter: none; transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); transform: scale(0.86); opacity: 0; }
 }
 @keyframes media-fade {
-  0% { opacity: 0; filter: blur(8px); }
-  50%, 76% { opacity: 1; filter: none; }
+  0%, 24% { opacity: 1; filter: none; }
   100% { opacity: 0; filter: blur(6px); }
 }
 @keyframes media-recede {
   to { transform: translateY(16%) scale(1.1); opacity: 0.25; }
+}
+
+/* Steady pages (Insights): no scroll-driven motion at all. */
+[data-steady] [data-media] img,
+[data-steady] [data-media] > :not(img),
+[data-steady] .hero-recede {
+  animation: none !important;
 }
 
 /* The boards show no arrows beside menu names. The control stays for keyboard and touch users. */

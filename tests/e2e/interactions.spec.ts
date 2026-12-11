@@ -93,7 +93,7 @@ test.describe("desktop", () => {
     await expect(page.getByRole("navigation", { name: "Main" })).toBeInViewport();
   });
 
-  test("pictures emerge and recede with the scroll, each in its own way", async ({ page }) => {
+  test("pictures show whole on arrival and only recede as they leave, each in its own way", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator("main li [data-media]");
     const effects = await cards.evaluateAll((all) => all.map((a) => a.getAttribute("data-media")));
@@ -109,12 +109,23 @@ test.describe("desktop", () => {
         const style = getComputedStyle(card.querySelector("img")!);
         return `${style.opacity} ${style.clipPath} ${style.transform}`;
       }, fraction);
+    // Entering from below, and settled in view: the picture is whole both times.
     const entering = await lookAt(0.97);
     const settled = await lookAt(0.3);
-    expect(entering).not.toBe(settled);
+    expect(entering).toBe(settled);
     expect(settled).toMatch(/^1 /);
-    // Scrolling back reverses it (sub-pixel reveal offsets mean values need not repeat exactly).
-    expect(await lookAt(0.97)).not.toBe(settled);
+    // Leaving through the top it recedes, and scrolling back restores it.
+    expect(await lookAt(-0.25)).not.toBe(settled);
+    expect(await lookAt(0.3)).toBe(settled);
+  });
+
+  test("insights stays still: no scroll-driven pictures or reveals", async ({ page }) => {
+    await page.goto("/insights");
+    const result = await page.evaluate(() => ({
+      animated: document.getAnimations().filter((a) => ((a as CSSAnimation).animationName ?? "").startsWith("media-")).length,
+      hidden: document.querySelectorAll('[data-motion="out"]').length,
+    }));
+    expect(result).toEqual({ animated: 0, hidden: 0 });
   });
 
   test("page changes keep working with transitions", async ({ page }) => {
