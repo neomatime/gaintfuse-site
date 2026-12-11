@@ -30,7 +30,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             )}
             <div className="flex shrink-0 items-center gap-5">
               {!siteConfig.production && (
-                <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-accent-light uppercase">Review draft</span>
+                <span className="text-[0.6875rem] font-semibold tracking-[0.08em] text-ember uppercase">Review draft</span>
               )}
               {nav.access && (
                 <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">

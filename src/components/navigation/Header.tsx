@@ -119,7 +119,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
           {access && (
             <Link
               href="/investor-access"
-              className="group hidden min-h-11 items-center gap-3 border border-accent-light bg-accent-light px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap text-teal-950 uppercase transition-colors hover:bg-white nav:inline-flex"
+              className="group hidden min-h-11 items-center gap-3 border border-accent-light bg-accent-light px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap text-teal-950 uppercase transition-colors hover:border-ember hover:bg-ember nav:inline-flex"
             >
               Investor access <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-1" />
             </Link>

@@ -60,9 +60,9 @@
   }
   .eyebrow::before {
     content: "";
-    width: 1.75rem;
-    height: 1px;
-    background: currentColor;
+    width: 2rem;
+    height: 2px;
+    background: var(--color-ember);
     flex: none;
   }
   .display {
@@ -114,7 +114,7 @@
     font-weight: 650;
     letter-spacing: 0.09em;
     text-transform: uppercase;
-    background-image: linear-gradient(var(--color-white), var(--color-white));
+    background-image: linear-gradient(var(--color-ember), var(--color-ember));
     background-repeat: no-repeat;
     background-size: 0% 100%;
     transition: background-size 0.5s var(--ease-entrance), color 0.3s, border-color 0.3s;
@@ -123,22 +123,22 @@
     background-size: 100% 100%;
     color: var(--color-teal-950);
   }
-  /* The same sweep for light surfaces: fills with teal instead of white. */
+  /* Light-surface variants: same ember sweep, with a teal outline at rest. */
   .button-accent {
     border-color: var(--color-accent);
-    background-image: linear-gradient(var(--color-accent), var(--color-accent));
   }
   .button-accent:hover {
-    color: var(--color-white);
+    border-color: var(--color-ember);
+    color: var(--color-teal-950);
   }
   .button-dark {
     border-color: var(--color-teal-950);
     background-color: var(--color-teal-950);
-    background-image: linear-gradient(var(--color-accent), var(--color-accent));
     color: var(--color-white);
   }
   .button-dark:hover {
-    color: var(--color-white);
+    border-color: var(--color-ember);
+    color: var(--color-teal-950);
   }
   /* Underlined fields whose labels float up on focus or once filled. */
   .contact-card {
