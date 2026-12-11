@@ -71,3 +71,15 @@ Production-stage gate check: set `DEPLOYMENT_STAGE=production` and `SITE_ORIGIN=
 ## 7. GitHub
 
 Target repository is empty and public. Nothing has been pushed. Before pushing, decide whether to make it private: it would expose unverified figures, internal specs and client wording.
+
+## 8. Vercel preview deployment
+
+The client team (HIMARk SGC, Vercel) imported the GitHub repository into a Vercel project, which auto-deploys every push to main with the production target. This was not set up or authorised by the build and is outside the "no production deployment" instruction; it is behind Vercel sign-in (team members only) and shows the review-draft stage. Decision for HIMARK/client: keep, or remove.
+
+Findings, 11 December 2026:
+- First deployment returned 404: the project had no framework preset. Fixed with `vercel.json` (framework nextjs, `pnpm build`). The connector could not change project settings (403).
+- Vercel builds Next 16 through its adapter, so prerendered HTML is in `.next/server/route-cache` and `.next/output`, not `.next/server/app`. `scripts/harden-csp.mjs` now hardens every copy and fails the build if fewer than 20 pages are found or any HTML file has no policy. Three builds failed before this (commits b7720ac, 54a17db, 1fa0745, 8a941c4); commit 17902ce built successfully.
+- Verified: GET /about on the deployed site returned 200 with the page content, a per-page script-hash policy tag and the header policy. Only /about was fetched; other pages are expected to behave the same but are not checked.
+- Not checked on Vercel: security headers beyond CSP, /search (nonce policy), Lighthouse, e2e against the deployed URL, and image optimisation behaviour.
+- The project builds on Node 26; all testing used Node 24. Set the project to 24.x in Settings, General.
+- Deployment protection (Vercel sign-in) must stay on until content is approved.
