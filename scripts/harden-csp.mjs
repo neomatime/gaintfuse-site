@@ -9,7 +9,7 @@ const root = ".next/server/app";
 const files = readdirSync(root, { recursive: true }).filter((f) => String(f).endsWith(".html"));
 if (files.length === 0) {
   const listing = (dir) => { try { return readdirSync(dir).slice(0, 30).join(", "); } catch { return "(missing)"; } };
-  throw new Error(`harden-csp: no prerendered pages found. .next: [${listing(".next")}] .next/server: [${listing(".next/server")}] .next/server/app: [${listing(root)}] cwd: ${process.cwd()} html under .next: [${(() => { try { return readdirSync(".next", { recursive: true }).filter((p) => String(p).endsWith(".html") && !String(p).startsWith("cache")).slice(0, 12).join(", "); } catch { return "?"; } })()}]`);
+  throw new Error(`harden-csp: no prerendered pages found. .next: [${listing(".next")}] .next/server: [${listing(".next/server")}] .next/server/app: [${listing(root)}] cwd: ${process.cwd()} non-fallback html under .next: [${(() => { try { return readdirSync(".next", { recursive: true }).filter((p) => String(p).endsWith(".html") && !String(p).startsWith("cache") && !String(p).includes("prerender-fallback")).slice(0, 12).join(", "); } catch { return "?"; } })()}]`);
 }
 
 for (const file of files) {
