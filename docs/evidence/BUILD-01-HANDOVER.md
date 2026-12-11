@@ -16,7 +16,7 @@ Decisions and differences from SIGNAL: no SIGNAL data or marketing code imported
 
 Boards were used for layout and copy: Approach (Compendium-2), Strategies (Design System), About (Batch 2, then restyled per later client instruction), home. Where the client later asked for something different (footer, hero, performance block, About layout) the client's request won. Photographs are the client's own: the home hero photo and film, plus a second set of 12 supplied photos (web copies in `public/images/photos/`, built by `pnpm photos` from `assets/photography/`). The hero film (`public/video/`) and photo usage rights are unconfirmed. Originals moved to `assets/photography/` so they are not served. Screenshots: `docs/evidence/screenshots/` (desktop and mobile; stale: captured before the hero film, footer, navigation, photo, ticker, performance and home-scroll changes, so recapture before client review with `node scripts/capture-screenshots.mjs`).
 
-Provisional layouts: breadcrumbs shown only on provisional pages; "Review draft" label in the header.
+Provisional layouts: breadcrumbs and a "Provisional layout, pending design approval" line are shown only on provisional pages. The "Review draft" tag was removed from the top bar at the client's request (12 December 2026) and replaced with a "Contact us" link, so nothing in the header now marks the site as a draft. The site is still the unapproved review build (0 of 39 records approved, `siteConfig.production` false) and is not release-ready; the notes on unverified performance figures and on the pending film remain on the pages by design.
 
 ## 4. Verification (local production build, Windows, Edge via Playwright)
 
@@ -78,7 +78,7 @@ Target repository is empty and public. Nothing has been pushed. Before pushing, 
 
 ## 8. Vercel preview deployment
 
-The client team (HIMARk SGC, Vercel) imported the GitHub repository into a Vercel project, which auto-deploys every push to main with the production target. This was not set up or authorised by the build and is outside the "no production deployment" instruction; it is behind Vercel sign-in (team members only) and shows the review-draft stage. Decision for HIMARK/client: keep, or remove.
+The client team (HIMARk SGC, Vercel) imported the GitHub repository into a Vercel project, which auto-deploys every push to main with the production target. This was not set up or authorised by the build and is outside the "no production deployment" instruction; it is behind Vercel sign-in (team members only) and shows the review stage (pages still carry the unverified-content notes; the header no longer carries a draft tag). Decision for HIMARK/client: keep, or remove.
 
 Findings, 11 December 2026:
 - First deployment returned 404: the project had no framework preset. Fixed with `vercel.json` (framework nextjs, `pnpm build`). The connector could not change project settings (403).
