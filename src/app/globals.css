@@ -123,11 +123,11 @@
     background-size: 100% 100%;
     color: var(--color-teal-950);
   }
-  /* Navigation call to action: ember at rest, the lit teal sweeps in slowly on hover. */
+  /* Navigation call to action: lit teal at rest, the same slow ember sweep as the buttons on hover. */
   .nav-cta {
-    border: 1px solid var(--color-ember);
-    background-color: var(--color-ember);
-    background-image: linear-gradient(var(--color-accent-light), var(--color-accent-light));
+    border: 1px solid var(--color-accent-light);
+    background-color: var(--color-accent-light);
+    background-image: linear-gradient(var(--color-ember), var(--color-ember));
     background-repeat: no-repeat;
     background-size: 0% 100%;
     color: var(--color-teal-950);
@@ -135,7 +135,7 @@
   }
   .nav-cta:hover {
     background-size: 100% 100%;
-    border-color: var(--color-accent-light);
+    border-color: var(--color-ember);
   }
   /* Light-surface variants: same ember sweep, with a teal outline at rest. */
   .button-accent {
