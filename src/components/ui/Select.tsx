@@ -114,7 +114,7 @@ export function Select({ id, label, options, name, defaultValue = "", value, onC
         aria-required={required}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
-        className={`${line ? lineBox : box} cursor-pointer transition-colors hover:border-ember ${invalid ? "border-b-2 border-error" : open ? "border-accent" : "border-muted"} ${line && !current ? "text-muted" : ""}`}
+        className={`${line ? lineBox : box} cursor-pointer transition-colors hover:border-accent ${invalid ? "border-b-2 border-error" : open ? "border-accent" : "border-muted"} ${line && !current ? "text-muted" : ""}`}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
       >
@@ -128,7 +128,7 @@ export function Select({ id, label, options, name, defaultValue = "", value, onC
             id={`${listId}-${i}`}
             role="option"
             aria-selected={i === selected}
-            className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 border-l-2 px-4 text-sm ${i === active ? "border-ember bg-teal-900 text-ember" : "border-transparent"}`}
+            className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 border-l-2 px-4 text-sm ${i === active ? "border-accent-light bg-teal-900 text-accent-light" : "border-transparent"}`}
             onPointerEnter={() => setActive(i)}
             onPointerDown={(event) => event.preventDefault()}
             onClick={() => choose(i)}

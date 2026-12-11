@@ -66,7 +66,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
 
   const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap text-white/90 uppercase transition-colors hover:text-white";
   const underline = (active: boolean) =>
-    `after:absolute after:top-4 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-ember after:shadow-[0_0_10px_2px_rgb(227_153_79/0.7)] after:transition-all after:duration-500 ${active ? "after:scale-100 after:opacity-100" : "after:scale-0 after:opacity-0 hover:after:scale-100 hover:after:opacity-70"}`;
+    `after:absolute after:top-4 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent-light after:shadow-[0_0_10px_2px_rgb(55_197_198/0.7)] after:transition-all after:duration-500 ${active ? "after:scale-100 after:opacity-100" : "after:scale-0 after:opacity-0 hover:after:scale-100 hover:after:opacity-70"}`;
 
   return (
     <header
@@ -95,7 +95,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                 <button
                   type="button"
                   data-trigger={section.id}
-                  className="grid h-11 w-6 shrink-0 cursor-pointer place-items-center text-white/60 transition-colors hover:text-ember"
+                  className="grid h-11 w-6 shrink-0 cursor-pointer place-items-center text-white/60 transition-colors hover:text-accent-light"
                   aria-expanded={open === section.id}
                   aria-controls={`menu-${section.id}`}
                   aria-label={`${section.label} menu`}
@@ -125,7 +125,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
             </Link>
           )}
           {search && (
-            <Link href="/search" className="grid size-11 place-items-center text-white/90 transition-colors hover:text-ember" aria-label="Search the website">
+            <Link href="/search" className="grid size-11 place-items-center text-white/90 transition-colors hover:text-accent-light" aria-label="Search the website">
               <Search aria-hidden="true" className="size-5.5" strokeWidth={1.5} />
             </Link>
           )}
@@ -161,7 +161,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                     <Link
                       href={link.href}
                       aria-current={pathname === link.href ? "page" : undefined}
-                      className="group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-ember hover:text-ember"
+                      className="group flex min-h-12 items-center justify-between gap-4 text-sm aria-[current=page]:text-accent-light hover:text-accent-light"
                       onClick={() => show(null)}
                     >
                       {link.label}
@@ -196,7 +196,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
               <ul className="pb-3">
                 {section.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-11 items-center text-sm text-white/85 aria-[current=page]:text-ember">
+                    <Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="flex min-h-11 items-center text-sm text-white/85 aria-[current=page]:text-accent-light">
                       {link.label}
                     </Link>
                   </li>

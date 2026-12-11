@@ -20,7 +20,7 @@ export function Profile({ eyebrow, heading, body, facts }: { eyebrow: string; he
             <p className="text-3xl leading-none font-extralight tracking-tight sm:text-4xl">{fact.title}</p>
             <p className="mt-3 text-xs tracking-[0.14em] text-white/70 uppercase">{fact.text}</p>
             <span aria-hidden="true" className="mt-5 block h-px bg-white/20">
-              <span className="block h-0.5 w-10 bg-ember transition-all duration-700 ease-(--ease-entrance) group-hover:w-full" />
+              <span className="block h-px w-10 bg-accent-light transition-all duration-700 ease-(--ease-entrance) group-hover:w-full" />
             </span>
           </li>
         ))}
@@ -63,10 +63,10 @@ export function Pillars({
           {items.map((item, i) => (
             <li key={item.title} className="group">
               <span aria-hidden="true" className={`metric-line block h-px ${dark ? "bg-white/20" : "bg-divider"}`}>
-                <span className={`block h-px w-16 transition-all duration-700 ease-(--ease-entrance) group-hover:w-full ${dark ? "bg-ember" : "bg-ember-deep"}`} />
+                <span className={`block h-px w-16 transition-all duration-700 ease-(--ease-entrance) group-hover:w-full ${dark ? "bg-accent-light" : "bg-accent"}`} />
               </span>
               {numbered ? (
-                <p aria-hidden="true" className="mt-6 text-5xl leading-none font-extralight tracking-tight text-ember-deep tabular-nums">
+                <p aria-hidden="true" className="mt-6 text-5xl leading-none font-extralight tracking-tight text-accent tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </p>
               ) : (

@@ -60,9 +60,9 @@
   }
   .eyebrow::before {
     content: "";
-    width: 2rem;
-    height: 2px;
-    background: var(--color-ember);
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
     flex: none;
   }
   .display {
@@ -154,7 +154,7 @@
     display: block;
     width: 100%;
     border-bottom: 1px solid var(--color-muted);
-    background: linear-gradient(var(--color-ember), var(--color-ember)) center bottom / 0% 2px no-repeat;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) center bottom / 0% 2px no-repeat;
     padding-block: 0.25rem;
     font-size: 1rem;
     outline: none;
@@ -210,7 +210,7 @@
     font-size: 0.36em;
     font-weight: 300;
     letter-spacing: 0;
-    color: var(--color-ember-deep);
+    color: var(--color-accent);
   }
   .quality {
     background-image: linear-gradient(105deg, transparent 40%, rgb(55 197 198 / 0.16) 50%, transparent 60%);
@@ -235,14 +235,14 @@
     min-height: 2.75rem;
     align-items: center;
     gap: 1.25rem;
-    border-bottom: 2px solid var(--color-ember);
+    border-bottom: 2px solid var(--color-accent);
     font-size: 0.75rem;
     font-weight: 650;
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
   .on-dark .arrow-link {
-    border-color: var(--color-ember);
+    border-color: var(--color-accent-light);
   }
   .arrow-link svg,
   .button svg {

@@ -31,7 +31,7 @@ function Checks({ items }: { items: string[] }) {
     <ul className="mt-5 space-y-3">
       {items.map((item) => (
         <li key={item} className="flex gap-3 text-sm">
-          <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-ember-deep" />
+          <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
           {item}
         </li>
       ))}
@@ -279,7 +279,7 @@ function Steps({ heading, items, variant }: Of<"steps">) {
       <ol data-stagger className={`grid gap-y-8 border-t border-divider pt-8 ${columnsFor[items.length]}`}>
         {items.map((item, i) => (
           <li key={item.title} className="md:border-l md:border-divider md:px-5 md:first:border-l-0 md:first:pl-0">
-            <span data-count aria-hidden="true" className={variant === "circles" ? "grid size-12 place-items-center rounded-full border border-ember text-sm font-semibold tabular-nums" : "inline-block border-b-2 border-ember text-xl font-light tabular-nums"}>
+            <span data-count aria-hidden="true" className={variant === "circles" ? "grid size-12 place-items-center rounded-full border border-accent text-sm font-semibold tabular-nums" : "inline-block border-b-2 border-accent text-xl font-light tabular-nums"}>
               {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-4 text-xs font-semibold tracking-[0.1em] uppercase">{item.title}</h3>
@@ -330,7 +330,7 @@ function Legal({ headings }: Of<"legal">) {
         </ol>
       </nav>
       <div className="max-w-[44rem]">
-        <p className="border border-ember bg-white p-5 text-sm">
+        <p className="border border-accent bg-white p-5 text-sm">
           <strong>Pending approved text.</strong> Giantfuse compliance has not yet supplied this document. The structure below is a layout for review and has no legal effect. Version and effective date: to be confirmed.
         </p>
         {headings.map((heading, i) => (
@@ -360,13 +360,13 @@ function Contact() {
           {company && (
             <ul className="space-y-1 text-sm">
               <li>
-                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex min-h-10 items-center gap-3 transition-colors hover:text-ember">
+                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex min-h-10 items-center gap-3 transition-colors hover:text-accent-light">
                   <Phone aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
                   {company.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${company.email}`} className="flex min-h-10 items-center gap-3 break-all transition-colors hover:text-ember">
+                <a href={`mailto:${company.email}`} className="flex min-h-10 items-center gap-3 break-all transition-colors hover:text-accent-light">
                   <Mail aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
                   {company.email}
                 </a>
@@ -434,7 +434,7 @@ export function RenderSection({ section }: { section: Section }) {
     case "notice":
       return (
         <div className="site-container py-8">
-          <aside className="border-l-2 border-ember bg-white px-6 py-5">
+          <aside className="border-l-2 border-accent bg-white px-6 py-5">
             <h2 className="text-xs font-semibold tracking-[0.1em] uppercase">{section.label}</h2>
             {section.body.map((p) => (
               <p key={p} className="mt-2 max-w-[52rem] text-sm text-muted">{p}</p>

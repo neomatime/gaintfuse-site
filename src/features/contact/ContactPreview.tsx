@@ -102,7 +102,7 @@ export function ContactPreview() {
       <div role="status" aria-live="polite">
         {done && (
           <p className="rise-in mt-4 flex items-center gap-3 bg-paper px-4 py-3 text-sm">
-            <CheckCircle2 aria-hidden="true" className="size-5 shrink-0 text-ember-deep" />
+            <CheckCircle2 aria-hidden="true" className="size-5 shrink-0 text-accent" />
             Your entries pass validation. This is a preview, so nothing was sent or saved.
           </p>
         )}

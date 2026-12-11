@@ -68,7 +68,7 @@ function HomeHero({ hero }: { hero: PageRecord["hero"] }) {
               <li key={item.href}>
                 <Link href={item.href} className="group relative flex min-h-16 items-center gap-5 border-t border-white/25 pr-6">
                   <span className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-accent-light transition-transform duration-700 ease-(--ease-entrance) group-hover:scale-x-100" />
-                  <span data-count aria-hidden="true" className="text-xs text-ember tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span data-count aria-hidden="true" className="text-xs text-accent-light tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex-1 text-sm tracking-wide">{item.label}</span>
                   <ArrowRight aria-hidden="true" className="size-4 -translate-x-2 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100" strokeWidth={1.5} />
                 </Link>

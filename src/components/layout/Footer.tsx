@@ -14,7 +14,7 @@ function Column({ title, links }: { title: string; links: NavLink[] }) {
       <ul className="mt-4">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="flex min-h-10 items-center text-sm text-white/75 transition-colors hover:text-ember">
+            <Link href={link.href} className="flex min-h-10 items-center text-sm text-white/75 transition-colors hover:text-accent-light">
               <span className="link-underline">{link.label}</span>
             </Link>
           </li>
@@ -29,7 +29,7 @@ export function Footer() {
   const company = getCompany();
   const sectionLinks = nav.sections.map((s) => ({ label: s.label, href: s.href }));
   const strategies = nav.sections.find((s) => s.id === "strategies")?.links.slice(1) ?? [];
-  const contactLink = "transition-colors hover:text-ember";
+  const contactLink = "transition-colors hover:text-accent-light";
 
   return (
     <footer className="on-dark overflow-hidden bg-teal-950 text-white">
@@ -79,7 +79,7 @@ export function Footer() {
               <ul className="flex flex-wrap gap-x-8">
                 {nav.legal.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="flex min-h-11 items-center transition-colors hover:text-ember">{link.label}</Link>
+                    <Link href={link.href} className="flex min-h-11 items-center transition-colors hover:text-accent-light">{link.label}</Link>
                   </li>
                 ))}
               </ul>

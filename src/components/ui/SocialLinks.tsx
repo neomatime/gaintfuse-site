@@ -30,7 +30,7 @@ export function SocialLinks({ linkedin, instagram, preview }: { linkedin: string
       {profiles.map(({ name, href }) => (
         <li key={name}>
           {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Giantfuse on ${name} (opens in a new tab)`} className={`${circle} transition-all duration-300 hover:-translate-y-0.5 hover:border-ember hover:bg-ember hover:text-teal-950`}>
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Giantfuse on ${name} (opens in a new tab)`} className={`${circle} transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-light hover:bg-accent-light hover:text-teal-950`}>
               <Glyph name={name} />
             </a>
           ) : (
