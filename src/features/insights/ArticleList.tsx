@@ -25,7 +25,7 @@ export function ArticleList({ category, exclude, heading }: { category?: Article
           {items.map((article, i) => (
             <li key={article.slug}>
               <article className="image-zoom group relative">
-                <div {...mediaEffect(items[0].slug, i)} className="relative aspect-3/2 overflow-clip bg-teal-900">
+                <div {...mediaEffect(items[0].slug, i)} className="relative aspect-3/2 overflow-clip">
                   <Image src={art[article.art].src} alt="" fill sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 45vw, 90vw" className="object-cover" />
                 </div>
                 <p className="mt-4 text-xs font-semibold tracking-[0.08em] text-muted uppercase">

@@ -162,7 +162,7 @@ function Card({ item, compact, effect }: { item: Item; compact: boolean; effect:
       {item.href && <ArrowRight aria-hidden="true" className="mt-4 size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />}
     </>
   );
-  const classes = `on-dark image-zoom group relative isolate flex flex-col justify-end overflow-clip rounded-sm bg-teal-900 p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
+  const classes = `on-dark image-zoom group relative isolate flex flex-col justify-end overflow-clip rounded-sm media-backed p-5 text-white ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "min-h-80 h-full"}`;
   return item.href ? (
     <Link href={item.href} {...effect} className={classes}>{body}</Link>
   ) : (
@@ -212,7 +212,7 @@ function Cards({ eyebrow, heading, intro, link, items, columns, dark }: Of<"card
 function Media({ art: image, heading, body, checks, link }: Of<"media">) {
   return (
     <div className="grid border-t border-divider md:grid-cols-2">
-      <div {...mediaEffect(heading)} className="image-zoom relative min-h-64 overflow-clip bg-teal-900">
+      <div {...mediaEffect(heading)} className="image-zoom relative min-h-64 overflow-clip">
         <Fill name={image} sizes="(min-width: 48rem) 50vw, 100vw" />
       </div>
       <div data-reveal className="section-pad px-(--gutter) md:px-12 lg:px-20">
@@ -240,7 +240,7 @@ function Columns({ heading, body, asideHeading, checks, art: image }: Of<"column
           <p key={p} className="mt-4 max-w-[32rem]">{p}</p>
         ))}
         {image && (
-          <div {...mediaEffect(heading + image)} className="image-zoom relative mt-8 aspect-[16/5] overflow-clip bg-teal-900">
+          <div {...mediaEffect(heading + image)} className="image-zoom relative mt-8 aspect-[16/5] overflow-clip">
             <Fill name={image} sizes="(min-width: 48rem) 45vw, 90vw" />
           </div>
         )}
@@ -276,7 +276,7 @@ function Feature({ panels }: Of<"feature">) {
   return (
     <div className="grid lg:grid-cols-[3fr_2fr]">
       {panels.map((panel, i) => (
-        <div key={panel.heading} {...(panel.art ? mediaEffect(panel.heading, i) : {})} className={`image-zoom relative isolate flex min-h-72 flex-col justify-center overflow-clip px-(--gutter) py-12 ${panel.art ? "on-dark bg-teal-950 text-white" : "bg-paper lg:px-16"}`}>
+        <div key={panel.heading} {...(panel.art ? mediaEffect(panel.heading, i) : {})} className={`image-zoom relative isolate flex min-h-72 flex-col justify-center overflow-clip px-(--gutter) py-12 ${panel.art ? "on-dark media-backed text-white" : "bg-paper lg:px-16"}`}>
           {panel.art && (
             <>
               <Fill name={panel.art} sizes="(min-width: 64rem) 60vw, 100vw" className="-z-20" />
