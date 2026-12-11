@@ -62,7 +62,14 @@ export function Header({ logo, sections, contact, access, search }: Props) {
   }, [open, show]);
 
   // Hover may have just opened the panel; a click straight after must not close it again.
-  const toggle = (id: string, at: number) => show(open === id && at - openedAt.current > 350 ? null : id);
+  const toggle = (id: string, at: number, byKeyboard = false) => {
+    const closing = open === id && at - openedAt.current > 350;
+    show(closing ? null : id);
+    // A keyboard user who opens a menu lands on its first link, not on the rest of the bar.
+    if (byKeyboard && !closing) {
+      window.setTimeout(() => header.current?.querySelector<HTMLElement>(`#menu-${id} a`)?.focus(), 60);
+    }
+  };
 
   const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap text-white/90 uppercase transition-[color,opacity] hover:text-white";
   const underline = (active: boolean) =>
@@ -99,7 +106,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                   aria-expanded={open === section.id}
                   aria-controls={`menu-${section.id}`}
                   aria-label={`${section.label} menu`}
-                  onClick={(event) => toggle(section.id, event.timeStamp)}
+                  onClick={(event) => toggle(section.id, event.timeStamp, event.detail === 0)}
                 >
                   <ChevronDown aria-hidden="true" className={`menu-chevron size-3 transition-transform ${open === section.id ? "rotate-180" : ""}`} />
                 </button>
