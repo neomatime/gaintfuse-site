@@ -1,6 +1,7 @@
 /* Design tokens (spec 06 §2). Proposed values pending client brand confirmation. */
 @theme {
   --color-*: initial;
+  --color-teal-975: #031c20;
   --color-teal-950: #05272d;
   --color-teal-900: #0b343b;
   --color-accent: #007f8a;
@@ -30,6 +31,7 @@
   /* Motion curves shared with SIGNAL. */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 

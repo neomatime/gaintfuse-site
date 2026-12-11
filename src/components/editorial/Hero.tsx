@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { art } from "@/components/ui/art";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import type { PageRecord } from "@/content/types";

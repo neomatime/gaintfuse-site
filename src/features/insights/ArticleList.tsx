@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { art } from "@/components/ui/art";
 import { mediaEffect } from "@/components/ui/media-effect";
 import type { ArticleCategory } from "@/content/types";

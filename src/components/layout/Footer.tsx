@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { siteConfig } from "@/config/site";
 import { directionsUrl } from "@/content/company";

@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Mail, Phone } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { Allocation } from "@/components/data-display/Allocation";
 import { Pillars, Profile } from "@/components/editorial/AboutSections";
 import { Donut, Pyramid, Stats } from "@/components/editorial/BoardSections";
@@ -11,6 +11,7 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Icon } from "@/components/ui/Icon";
 import { mediaEffect } from "@/components/ui/media-effect";
 import type { ArtKey, Item, Section } from "@/content/types";
+
 import { ContactPreview } from "@/features/contact/ContactPreview";
 import { ArticleList } from "@/features/insights/ArticleList";
 import { AccessPanel } from "@/features/investor-access/AccessPanel";

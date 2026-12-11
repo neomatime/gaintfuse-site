@@ -1,5 +1,5 @@
 import { ArrowRight, Lock } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { siteConfig } from "@/config/site";
 
 /**

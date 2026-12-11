@@ -31,7 +31,7 @@ Provisional layouts: breadcrumbs shown only on provisional pages; "Review draft"
 | Image check | all images load on all 25 audited routes (run before About changes) |
 | Release check | fails by design: 0 of 39 records approved |
 
-Performance (mobile 390px, unthrottled lab): home JS 176 KiB, CSS 12, fonts 48, images 117, 35 requests, LCP 0.3 s, CLS 0. Detail pages JS 176 KiB, 25 to 29 requests; search 178 KiB. Lighthouse home (simulated mobile, 5 runs, before the About changes): performance 90 to 93, median 92 (**target 95 missed**), accessibility 100, best practices 100, SEO 58 (expected, site is noindex). Spec 04 budgets **missed**: detail JS 176 vs 150, article/search vs 170, request counts over. Likely causes: shared client bundle (Next runtime plus motion/menu islands) and many images on home. Not yet optimised.
+Performance (mobile 390px, unthrottled lab, after optimisation): JS 160 KiB on every page (home, article and search budgets met; **detail-page budget of 150 KiB missed**, the Next.js framework alone is about 157 KiB gzip), CSS 12, fonts 48, images 117, 17 requests (within budget), CLS 0. The contact form's validation library was replaced with plain checks and link prefetching was switched off. Lighthouse home (simulated mobile, 5 runs): performance 94 to 98, median 94 (**target 95 missed**), LCP about 2.9 s (**target 2.5 s missed**; the hero photo paints last), accessibility 100, best practices 100, SEO 58 (expected, site is noindex). Navigation was redesigned (deep teal bar, darker ribbon, smooth mobile menu); 81 of 81 e2e tests pass.
 
 Accessibility: axe reports no violations on audited routes. This is not a WCAG 2.2 AA conformance claim; manual keyboard, screen reader and zoom testing is outstanding.
 

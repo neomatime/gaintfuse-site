@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import Form from "next/form";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { notFound } from "next/navigation";
 import { ProvisionalNote } from "@/components/editorial/ContentPage";
 import { Hero } from "@/components/editorial/Hero";

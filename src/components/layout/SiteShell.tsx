@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
@@ -18,7 +18,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       {/* Announcement bar and navigation stay pinned together while the page scrolls. */}
       <div className="site-header sticky top-0 z-30">
-        <div className="on-dark bg-teal-950 text-white">
+        <div className="on-dark bg-teal-975 text-white">
           <div className="mx-auto flex min-h-10 max-w-(--container-max) items-center justify-between gap-4 px-5 text-xs nav:px-10 2xl:px-14">
             {nav.announcement ? (
               <Link href="/investment-approach" className="flex min-h-10 items-center gap-3">
@@ -41,7 +41,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <Header logo={<Logo priority />} sections={nav.sections} contact={nav.contact} access={nav.access} search={nav.search} />
+        <Header logo={<Logo priority inverted />} sections={nav.sections} contact={nav.contact} access={nav.access} search={nav.search} />
       </div>
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

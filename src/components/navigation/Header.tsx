@@ -2,7 +2,7 @@
 
 import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { art } from "@/components/ui/art";
@@ -64,14 +64,14 @@ export function Header({ logo, sections, contact, access, search }: Props) {
   // Hover may have just opened the panel; a click straight after must not close it again.
   const toggle = (id: string, at: number) => show(open === id && at - openedAt.current > 350 ? null : id);
 
-  const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap uppercase";
+  const navLink = "relative flex h-full items-center text-[0.75rem] font-semibold tracking-[0.06em] whitespace-nowrap text-white/90 uppercase transition-colors hover:text-white";
   const underline = (active: boolean) =>
-    `after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-accent after:transition-opacity ${active ? "after:opacity-100" : "after:opacity-0 hover:after:opacity-60"}`;
+    `after:absolute after:top-4 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-accent-light after:shadow-[0_0_10px_2px_rgb(55_197_198/0.7)] after:transition-all after:duration-500 ${active ? "after:scale-100 after:opacity-100" : "after:scale-0 after:opacity-0 hover:after:scale-100 hover:after:opacity-70"}`;
 
   return (
     <header
       ref={header}
-      className="relative bg-white"
+      className="on-dark relative border-b border-white/10 bg-teal-900 text-white"
       onPointerLeave={(event) => hover(event, null, 220)}
       onBlur={(event) => {
         if (event.relatedTarget && !header.current?.contains(event.relatedTarget as Node)) show(null);
@@ -95,7 +95,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                 <button
                   type="button"
                   data-trigger={section.id}
-                  className="grid h-11 w-6 shrink-0 cursor-pointer place-items-center text-muted"
+                  className="grid h-11 w-6 shrink-0 cursor-pointer place-items-center text-white/60 transition-colors hover:text-accent-light"
                   aria-expanded={open === section.id}
                   aria-controls={`menu-${section.id}`}
                   aria-label={`${section.label} menu`}
@@ -119,13 +119,13 @@ export function Header({ logo, sections, contact, access, search }: Props) {
           {access && (
             <Link
               href="/investor-access"
-              className="button button-accent hidden min-h-11 gap-3 px-4 py-2 text-[0.6875rem] tracking-[0.06em] whitespace-nowrap nav:inline-flex"
+              className="group hidden min-h-11 items-center gap-3 border border-accent-light bg-accent-light px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap text-teal-950 uppercase transition-colors hover:bg-white nav:inline-flex"
             >
-              Investor access <ArrowRight aria-hidden="true" className="size-3.5" />
+              Investor access <ArrowRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           )}
           {search && (
-            <Link href="/search" className="grid size-11 place-items-center" aria-label="Search the website">
+            <Link href="/search" className="grid size-11 place-items-center text-white/90 transition-colors hover:text-accent-light" aria-label="Search the website">
               <Search aria-hidden="true" className="size-5.5" strokeWidth={1.5} />
             </Link>
           )}
@@ -140,7 +140,7 @@ export function Header({ logo, sections, contact, access, search }: Props) {
           <div
             key={section.id}
             id={`menu-${section.id}`}
-            className="menu-panel on-dark absolute inset-x-0 top-full hidden overflow-hidden bg-teal-950 text-white nav:block"
+            className="menu-panel on-dark absolute inset-x-0 top-full hidden overflow-hidden border-t border-white/10 bg-teal-950 text-white nav:block"
             onPointerEnter={() => window.clearTimeout(timer.current)}
           >
             <div className="absolute inset-y-0 right-0 w-[34%]">

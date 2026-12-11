@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/SiteLink";
 
 type Props = { href: string; label: string; variant?: "underline" | "button"; className?: string };
 
