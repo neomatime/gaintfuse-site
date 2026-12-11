@@ -46,7 +46,6 @@
   --gutter: clamp(1.25rem, 6vw, 6rem);
   --section-space: clamp(3rem, 5.5vw, 5.5rem);
   --intro-delay: 0s;
-  --wordmark-ratio: 2400 / 240;
 }
 
 /* While the loading screen is present, entrances wait for it. */

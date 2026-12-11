@@ -77,7 +77,7 @@ test.describe("desktop", () => {
     await page.goto("/");
     await expect(page.locator(".splash")).toBeHidden({ timeout: 5000 });
     await expect(page.getByRole("heading", { level: 1 })).toContainText("The Age of Possibilities");
-    const wordmark = page.locator(".wordmark");
+    const wordmark = page.locator(".footer-mark");
     await expect(wordmark).toHaveAttribute("data-motion", "out");
     await wordmark.scrollIntoViewIfNeeded();
     await expect(wordmark).toHaveCSS("opacity", "1");
