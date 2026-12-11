@@ -13,7 +13,7 @@ function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 }
 
 const icon = { "aria-hidden": true, className: "size-4.5", strokeWidth: 1.5 } as const;
-const link = "transition-colors hover:text-accent-light";
+const link = "transition-colors hover:text-ember";
 
 /** Office panel beside an embedded map. The map is Google's, lazy-loaded and sandboxed. */
 export function Office() {

@@ -19,7 +19,7 @@ export function Stats({ items }: { items: Item[] }) {
   );
 }
 
-const shades = ["#05272d", "#3d7a82", "#86adb1", "#c3d4d5"];
+const shades = ["#05272d", "#3d7a82", "#e3994f", "#c3d4d5"];
 
 /** Allocation ring with its legend and the key benefits beside it. The legend carries the data. */
 export function Donut({ dataset, benefits }: { dataset: AllocationDataset; benefits: string[] }) {
@@ -69,7 +69,7 @@ export function Donut({ dataset, benefits }: { dataset: AllocationDataset; benef
         <ul className="mt-5 space-y-4">
           {benefits.map((benefit) => (
             <li key={benefit} className="flex gap-3 text-sm">
-              <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-accent" />
+              <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-ember-deep" />
               {benefit}
             </li>
           ))}
@@ -107,7 +107,7 @@ export function Pyramid({ items }: { items: Item[] }) {
         <ol data-stagger className="ml-1 border-l border-ink/50">
           {items.map((item) => (
             <li key={item.title} className="relative py-5 pl-9">
-              <span aria-hidden="true" className="absolute top-7 -left-[5px] size-2.5 rounded-full bg-teal-950" />
+              <span aria-hidden="true" className="absolute top-7 -left-[5px] size-2.5 rounded-full bg-ember" />
               <h3 className="text-sm font-semibold tracking-[0.1em] uppercase">{item.title}</h3>
               <p className="mt-1.5 text-sm text-muted">{item.text}</p>
             </li>

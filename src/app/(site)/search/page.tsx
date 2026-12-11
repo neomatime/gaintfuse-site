@@ -58,7 +58,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   <li key={result.route} className="border-b border-divider py-5">
                     <p className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">{result.category}</p>
                     <h3 className="mt-1 text-lg">
-                      <Link href={result.route} className="underline decoration-accent underline-offset-4">{result.title}</Link>
+                      <Link href={result.route} className="underline decoration-ember underline-offset-4">{result.title}</Link>
                     </h3>
                     <p className="mt-1 max-w-[46rem] text-sm text-muted">{result.summary}</p>
                   </li>

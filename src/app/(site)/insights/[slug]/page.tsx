@@ -47,7 +47,7 @@ export default async function ArticlePage({ params }: Props) {
               ))}
             </section>
           ))}
-          <p className="mt-12 border-l-2 border-accent pl-4 text-sm text-muted">
+          <p className="mt-12 border-l-2 border-ember pl-4 text-sm text-muted">
             General information only. Not advice, a forecast or an offer.
           </p>
           <div className="mt-8">

@@ -63,10 +63,10 @@ export function Pillars({
           {items.map((item, i) => (
             <li key={item.title} className="group">
               <span aria-hidden="true" className={`metric-line block h-px ${dark ? "bg-white/20" : "bg-divider"}`}>
-                <span className={`block h-px w-16 transition-all duration-700 ease-(--ease-entrance) group-hover:w-full ${dark ? "bg-accent-light" : "bg-accent"}`} />
+                <span className={`block h-px w-16 transition-all duration-700 ease-(--ease-entrance) group-hover:w-full ${dark ? "bg-ember" : "bg-ember-deep"}`} />
               </span>
               {numbered ? (
-                <p aria-hidden="true" className="mt-6 text-5xl leading-none font-extralight tracking-tight text-accent tabular-nums">
+                <p aria-hidden="true" className="mt-6 text-5xl leading-none font-extralight tracking-tight text-ember-deep tabular-nums">
                   {String(i + 1).padStart(2, "0")}
                 </p>
               ) : (

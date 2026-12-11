@@ -2,7 +2,7 @@ import type { AllocationDataset } from "@/content/datasets/allocation";
 
 const series = {
   strategic: { label: "Strategic", bar: "bg-teal-950" },
-  tactical: { label: "Tactical", bar: "bg-accent" },
+  tactical: { label: "Tactical", bar: "bg-ember" },
 } as const;
 
 /** Bars are decorative; the table carries the data, so nothing relies on colour alone. */
@@ -61,7 +61,7 @@ export function Allocation({ dataset, show }: { dataset: AllocationDataset; show
             </tr>
           </tfoot>
         </table>
-        <figcaption className="mt-2 border-l-2 border-accent pl-4 text-xs text-muted">{dataset.label} Pending publication approval.</figcaption>
+        <figcaption className="mt-2 border-l-2 border-ember pl-4 text-xs text-muted">{dataset.label} Pending publication approval.</figcaption>
       </div>
     </figure>
   );
