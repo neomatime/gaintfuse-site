@@ -5,6 +5,7 @@ import { Allocation } from "@/components/data-display/Allocation";
 import { Pillars, Profile } from "@/components/editorial/AboutSections";
 import { Donut, Pyramid, Stats } from "@/components/editorial/BoardSections";
 import { Performance } from "@/components/data-display/Performance";
+import { Film } from "@/components/editorial/Film";
 import { Office } from "@/components/editorial/Office";
 import { art } from "@/components/ui/art";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -403,6 +404,7 @@ export function RenderSection({ section }: { section: Section }) {
     case "legal": return <Legal {...section} />;
     case "contact": return <Contact />;
     case "office": return <Office />;
+    case "film": return <Film {...section} />;
     case "performance": {
       const dataset = getPerformance(section.datasetId);
       return dataset ? <Performance dataset={dataset} /> : null;

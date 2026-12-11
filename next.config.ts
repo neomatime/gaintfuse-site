@@ -11,8 +11,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  // The office map on the contact page is the only third-party frame.
-  "frame-src https://www.google.com",
+  // Third-party frames: the office map (contact) and the Multi-Strategy film, which loads only after play.
+  "frame-src https://www.google.com https://www.youtube-nocookie.com",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",

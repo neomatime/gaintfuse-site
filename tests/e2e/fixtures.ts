@@ -12,10 +12,11 @@ export const routes = [
   "/privacy-policy", "/terms-of-use", "/investment-disclaimer",
 ];
 
-/** The embedded map is third-party; tests replace it so they never depend on the network. */
+/** The embedded map and film are third-party; tests replace it so they never depend on the network. */
 export const test = base.extend({
   page: async ({ page }, provide) => {
     await page.route("https://www.google.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>map</title>" }));
+    await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>film</title>" }));
     await provide(page);
   },
 });

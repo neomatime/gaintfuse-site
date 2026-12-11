@@ -770,3 +770,87 @@
 @keyframes hero-zoom {
   to { transform: scale(1.35); }
 }
+
+/* Film stage: a letterboxed still in a viewfinder frame. The bars part and the frame tightens on hover. */
+.film-stage {
+  aspect-ratio: 21 / 9;
+  min-height: 18rem;
+  isolation: isolate;
+}
+.film-still {
+  transform: scale(1.04);
+  transition: transform 2.4s var(--ease-cinematic);
+}
+.film-stage:hover .film-still,
+.film-stage:focus-visible .film-still {
+  transform: scale(1.12);
+}
+.film-bar {
+  position: absolute;
+  inset-inline: 0;
+  height: 11%;
+  background: var(--color-teal-975);
+  transition: height 1.1s var(--ease-cinematic);
+  z-index: 1;
+}
+.film-bar-top { top: 0; }
+.film-bar-bottom { bottom: 0; }
+.film-stage:hover .film-bar,
+.film-stage:focus-visible .film-bar {
+  height: 0;
+}
+.film-corner {
+  position: absolute;
+  z-index: 2;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-color: var(--color-ember);
+  transition: transform 1.1s var(--ease-cinematic);
+}
+.film-stage:hover .film-corner-tl { transform: translate(0.5rem, 0.5rem); }
+.film-stage:hover .film-corner-tr { transform: translate(-0.5rem, 0.5rem); }
+.film-stage:hover .film-corner-bl { transform: translate(0.5rem, -0.5rem); }
+.film-stage:hover .film-corner-br { transform: translate(-0.5rem, -0.5rem); }
+.film-play {
+  position: relative;
+  z-index: 3;
+  transition: transform 0.9s var(--ease-cinematic), background-color 0.6s var(--ease-cinematic), border-color 0.6s var(--ease-cinematic), color 0.6s var(--ease-cinematic);
+}
+.film-stage:hover .film-play,
+.film-stage:focus-visible .film-play {
+  transform: scale(1.12);
+  background-color: var(--color-ember);
+  border-color: var(--color-ember);
+  color: var(--color-teal-950);
+}
+.film-stage > span:last-child {
+  position: absolute;
+  z-index: 3;
+}
+.film-dialog::backdrop {
+  background: #000;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film-play::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    animation: film-ring 2.6s ease-out infinite;
+  }
+  .film-dialog[open] {
+    animation: film-open 1s var(--ease-cinematic) both;
+  }
+  .film-dialog[open] iframe {
+    animation: fade-in 1.2s var(--ease-entrance) 0.5s both;
+  }
+}
+@keyframes film-ring {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+@keyframes film-open {
+  from { clip-path: circle(0% at 50% 50%); }
+  to { clip-path: circle(150% at 50% 50%); }
+}

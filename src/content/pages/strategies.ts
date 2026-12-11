@@ -14,7 +14,7 @@ const enquiry: Section = { type: "cta", heading: "Speak with us about this strat
 
 type Detail = {
   slug: string; title: string; art: ArtKey; intro: string; description: string; keywords: string[]; sources: string[];
-  pillars: Item[]; overview: string[]; characteristics: string[]; strip: ArtKey;
+  pillars: Item[]; overview: string[]; characteristics: string[]; strip: ArtKey; film?: Extract<Section, { type: "film" }>;
 };
 
 function strategy(d: Detail): PageRecord {
@@ -29,7 +29,7 @@ function strategy(d: Detail): PageRecord {
     keywords: d.keywords,
     sources: d.sources,
     hero: { eyebrow: "Strategies", heading: d.title, intro: d.intro, art: d.art },
-    sections: [band, columns, riskNote, enquiry],
+    sections: [band, ...(d.film ? [d.film] : []), columns, riskNote, enquiry],
   };
 }
 
@@ -84,6 +84,14 @@ export const strategyPages: PageRecord[] = [
     ],
     overview: ["Our Multi-Strategy approach combines uncorrelated and complementary strategies, leveraging our highest-conviction ideas across global markets."],
     characteristics: ["Multi-asset and multi-strategy exposure","Downside-aware portfolio construction","Attractive, risk-adjusted returns","A focus on long-term capital growth"],
+    film: {
+      type: "film",
+      videoId: "tTkAxtqkTtY",
+      eyebrow: "Film",
+      heading: "Giantfuse at the 121 Mining Investment conference, Cape Town, February 2025.",
+      art: "skyline",
+      note: "The film plays from YouTube. Nothing is loaded from YouTube until you press play. Film content is pending review and approval.",
+    },
   }),
   strategy({
     slug: "long-short-equities",

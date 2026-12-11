@@ -36,6 +36,7 @@ export type Section =
   | { type: "allocation"; datasetId: string; show: "strategic" | "tactical" | "both" }
   | { type: "feature"; panels: { eyebrow: string; heading: string; body?: string; link: Link; art?: ArtKey }[] }
   | { type: "notice"; label: string; body: string[] }
+  | { type: "film"; videoId: string; eyebrow?: string; heading: string; art: ArtKey; note?: string }
   | { type: "cta"; heading: string; link: Link; tone?: "light" }
   | { type: "articles"; category?: ArticleCategory }
   | { type: "legal"; headings: string[] }
