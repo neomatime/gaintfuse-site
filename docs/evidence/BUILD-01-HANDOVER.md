@@ -87,3 +87,36 @@ Findings, 11 December 2026:
 - Not checked on Vercel: security headers beyond CSP, /search (nonce policy), Lighthouse, e2e against the deployed URL, and image optimisation behaviour.
 - The project builds on Node 26; all testing used Node 24. Set the project to 24.x in Settings, General.
 - Deployment protection (Vercel sign-in) must stay on until content is approved.
+
+## 9. Manual accessibility checklist (for the reviewer)
+
+Purpose: close the AX-01 to AX-03 and UX-03 rows of the traceability matrix. Automated axe and the scripted pass (`scripts/check-a11y-manual.mjs`) are done; the items below need a person and assistive technology. Record each result as pass, fail or not tested, with the browser, assistive technology and version, on the build under review. Do not record a pass for anything not actually tried. Test the local production build (`pnpm build`, `pnpm start`) or a deployment the reviewer has access to.
+
+**Set-up.** Windows with NVDA and Edge or Firefox; macOS or iOS with VoiceOver and Safari; Android with TalkBack and Chrome. Also try keyboard only, 200% and 400% browser zoom, Windows high-contrast mode and operating-system "reduce motion".
+
+**Pages.** Home, About, Multi-Strategy (the film), Strategies, Investment Approach (allocation chart), Insights and one article, Contact (form), Search, Investor Access (preview).
+
+| # | Check | What good looks like |
+|---|---|---|
+| 1 | Page titles and the h1 are announced on arrival | Each page has a distinct title and one h1 that matches |
+| 2 | Landmarks list (banner, navigation, main, contentinfo) | Skip link is first and moves to main; the main navigation and mobile navigation are named |
+| 3 | Announcement marquee ("Firm highlights") | Announced as a region; the pause button states its state; the repeated copy is not read twice; with reduced motion it is one static line |
+| 4 | Mega menus | Button announces expanded or collapsed; opening by keyboard lands on the first link; Escape closes and returns to the button |
+| 5 | Mobile menu | Announced as a dialog; focus stays inside; Escape closes; sections expand and collapse with their state |
+| 6 | Home scroll sequence | Content reads in order (hero, About, performance band, then the rest) with a screen reader and without scrolling effects; nothing is hidden from the reading order |
+| 7 | Multi-Strategy film | The play control is a named button that opens a dialog; the video player is reachable and closable; closing returns focus to the play button; captions are available in the player |
+| 8 | Allocation chart and performance figures | A text alternative gives the same numbers and labels as the chart; the unverified-figures note is read |
+| 9 | Contact form | Labels are announced; required and error messages are announced when they appear and are tied to their fields; success text is announced |
+| 10 | Search | Results count and the no-results message are announced; the filter is operable by keyboard |
+| 11 | Links and buttons | Names make sense out of context; links that open a new tab say so; the arrow icons are not read |
+| 12 | Images | Decorative photographs are skipped; meaningful images have useful descriptions |
+| 13 | Zoom and reflow | At 200% and 400% there is no horizontal scrolling, no overlapping or cut-off text or controls; the pinned header does not cover content or focus |
+| 14 | Text spacing and text-only zoom | Increased spacing and larger text do not clip or overlap |
+| 15 | Contrast | Text over photographs, the hero film, the performance band and the footer meets 4.5:1 (3:1 for large text) at several scroll positions and during the film; focus indicators and form underlines meet 3:1 |
+| 16 | Touch and voice control | Targets are easy to hit on a phone; voice commands can activate controls by their visible names (for example "Investor access", "Contact us") |
+| 17 | Motion | With the system reduce-motion setting on, nothing pins, zooms or scrolls on its own and the loading screen does not appear; with it off, nothing flashes more than three times a second |
+| 18 | Forced colours (high contrast) | Content, focus rings, form fields and the film button remain visible and usable |
+
+Known items to look at closely: the Google map frame on Contact manages its own focus; the home page uses a pinned, scroll-driven sequence that is switched off for reduced motion; the loading screen shows on first visit only.
+
+Sign-off: reviewer, date, tools and versions, and any failures raised as defects against the matrix rows above. Conformance to WCAG 2.2 AA may be claimed only after this checklist and a compliance review.
