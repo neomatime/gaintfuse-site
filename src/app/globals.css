@@ -88,6 +88,8 @@
   /* The snow film is bright; grading it down keeps the white type legible and the palette teal. */
   .home-hero .hero-drift {
     filter: brightness(0.58) saturate(0.8) contrast(1.05);
+    /* The film already moves; a camera push on top of it reads as shake. */
+    animation: none;
   }
   /* Very slow camera push, so the scene is never completely still. */
   .hero-drift {
