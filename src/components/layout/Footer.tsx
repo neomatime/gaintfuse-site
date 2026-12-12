@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/layout/CookieSettings";
 import Image from "next/image";
 import Link from "@/components/ui/SiteLink";
 import { SocialLinks } from "@/components/ui/SocialLinks";
@@ -86,6 +87,9 @@ export function Footer() {
                     <Link href={link.href} className="flex min-h-11 items-center transition-colors hover:text-accent-light">{link.label}</Link>
                   </li>
                 ))}
+                <li className="border-l border-white/35 px-6 first:border-l-0 last:pr-0">
+                  <CookieSettings />
+                </li>
               </ul>
             </nav>
           )}
@@ -93,6 +97,12 @@ export function Footer() {
         <p className="mt-6 text-xs text-white/60">
           Information on this website is general and is not an offer or financial advice. Investments can lose value.
           {!siteConfig.production && " Internal review draft: content, figures, imagery and disclosures are not approved for publication."}
+        </p>
+        <p className="mt-4 text-sm text-white/75">
+          Powered by{" "}
+          <a href="https://www.himark.co.za" target="_blank" rel="noopener noreferrer" className="font-semibold tracking-[0.04em] text-white underline underline-offset-4 transition-colors hover:text-accent-light">
+            HIMARK<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </p>
       </div>
     </footer>

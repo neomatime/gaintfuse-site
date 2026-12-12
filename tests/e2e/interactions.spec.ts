@@ -56,7 +56,8 @@ test.describe("desktop", () => {
     await page.getByRole("button", { name: "Check enquiry" }).click();
     await expect(page.getByText("nothing was sent or saved")).toBeVisible();
     expect(sent).toEqual([]);
-    expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBeLessThanOrEqual(0);
+    // The only thing this site may store is the cookie-notice choice; the enquiry itself is never kept.
+    expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => k !== "gf-consent"))).toEqual([]);
   });
 
   test("this website has no investor access page, form or entry point of its own", async ({ page }) => {
@@ -70,10 +71,31 @@ test.describe("desktop", () => {
 
   test("contact details, map and social links are present", async ({ page }) => {
     await page.goto("/contact");
+    await page.getByRole("button", { name: "Load the map" }).click();
     await expect(page.locator("iframe")).toHaveAttribute("src", /google\.com\/maps\?q=155/);
+    await expect(page.getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute("href", "https://wa.me/27724166083");
     await expect(page.getByRole("main").getByRole("link", { name: "+27 72 416 6083" }).first()).toHaveAttribute("href", "tel:+27724166083");
     await expect(page.getByRole("contentinfo").getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com\/company\/giantfuse/);
     await expect(page.getByRole("img", { name: /Instagram profile link to be confirmed/ })).toBeVisible();
+  });
+
+  test.describe("cookie notice", () => {
+    test.use({ showConsentNotice: true });
+    test("nothing third-party loads until accepted, the choice is remembered and can be changed", async ({ page }) => {
+    await page.goto("/contact");
+    const notice = page.getByRole("region", { name: "Cookies and third-party content" });
+    await expect(notice).toBeVisible();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await notice.getByRole("button", { name: "Decline" }).click();
+    await expect(notice).toBeHidden();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await page.reload();
+    await expect(notice).toBeHidden();
+    await page.getByRole("button", { name: "Cookie settings" }).click();
+    await expect(notice).toBeVisible();
+    await notice.getByRole("button", { name: "Accept" }).click();
+    await expect(page.locator("iframe")).toHaveCount(1);
+    });
   });
 
   test("loading screen clears and scrolled content reveals with motion on", async ({ page }) => {

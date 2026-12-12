@@ -13,8 +13,11 @@ export const routes = [
 ];
 
 /** The embedded map and film are third-party; tests replace it so they never depend on the network. */
-export const test = base.extend({
-  page: async ({ page }, provide) => {
+export const test = base.extend<{ showConsentNotice: boolean }>({
+  /** The cookie notice sits over the page, so tests answer it first unless they are about the notice. */
+  showConsentNotice: [false, { option: true }],
+  page: async ({ page, showConsentNotice }, provide) => {
+    if (!showConsentNotice) await page.addInitScript(() => window.localStorage.setItem("gf-consent", "declined"));
     await page.route("https://www.google.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>map</title>" }));
     await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ contentType: "text/html", body: "<title>film</title>" }));
     await provide(page);

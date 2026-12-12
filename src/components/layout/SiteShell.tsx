@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SiteLink";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ChatAssistant } from "@/components/layout/ChatAssistant";
 import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
@@ -69,6 +70,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           }}
         />
       )}
+      <CookieBanner />
       <ScrollReveal />
     </div>
   );

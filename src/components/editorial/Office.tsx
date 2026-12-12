@@ -1,5 +1,6 @@
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
+import { MapEmbed } from "@/components/editorial/MapEmbed";
 import { directionsUrl, mapEmbedUrl } from "@/content/company";
 import { getCompany } from "@/lib/content";
 
@@ -15,7 +16,7 @@ function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 const icon = { "aria-hidden": true, className: "size-4.5", strokeWidth: 1.5 } as const;
 const link = "transition-colors hover:text-accent-light";
 
-/** Office panel beside an embedded map. The map is Google's, lazy-loaded and sandboxed. */
+/** Office panel beside an embedded map. The map is Google's, sandboxed, and loads only after the visitor accepts third-party content. */
 export function Office() {
   const company = getCompany();
   if (!company) return null;
@@ -54,14 +55,7 @@ export function Office() {
           </a>
         </div>
       </div>
-      <iframe
-        title={`Map showing ${company.address.join(", ")}`}
-        src={mapEmbedUrl}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-        className="map-frame h-full min-h-96 w-full border-0 bg-divider"
-      />
+      <MapEmbed title={`Map showing ${company.address.join(", ")}`} src={mapEmbedUrl} directions={directionsUrl} />
     </div>
   );
 }
