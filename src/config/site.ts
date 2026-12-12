@@ -18,7 +18,6 @@ const envSchema = z.object({
   DEPLOYMENT_STAGE: z.preprocess(blank, z.enum(["development", "uat", "production"]).default("development")),
   SITE_ORIGIN: z.preprocess(blank, z.url({ protocol: /^https$/ }).optional()),
   INVESTOR_ACCESS_URL: z.preprocess(blank, z.string().optional()),
-  INVESTOR_RECOVERY_URL: z.preprocess(blank, z.string().optional()),
   CONTACT_MODE: z.preprocess(blank, z.enum(["preview", "approved-mailto"]).default("preview")),
   CONTACT_PUBLIC_EMAIL: z.preprocess(blank, z.email().optional()),
   ANALYTICS_MODE: z.preprocess(blank, z.literal("off").default("off")),
@@ -65,7 +64,6 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     production,
     origin: parsed.SITE_ORIGIN?.replace(/\/$/, "") ?? null,
     investorAccessUrl: approvedExternalUrl(parsed.INVESTOR_ACCESS_URL, APPROVED_INVESTOR_HOSTS) ?? localDemoUrl(parsed.INVESTOR_ACCESS_URL, parsed.DEPLOYMENT_STAGE),
-    investorRecoveryUrl: approvedExternalUrl(parsed.INVESTOR_RECOVERY_URL, APPROVED_INVESTOR_HOSTS),
     contactEmail: parsed.CONTACT_MODE === "approved-mailto" ? (parsed.CONTACT_PUBLIC_EMAIL ?? null) : null,
   };
 }

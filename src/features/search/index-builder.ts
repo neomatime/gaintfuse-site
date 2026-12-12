@@ -3,7 +3,7 @@ import { pages } from "@/content/pages";
 import { getArticles, visible } from "@/lib/content";
 import type { SearchEntry } from "@/lib/content/search";
 
-/** Public projection only: no sources, no legal, search or investor-access routes. */
+/** Public projection only: no sources, no legal or search routes. */
 const strings = (value: unknown, key = ""): string[] => {
   if (key === "href" || key === "art" || key === "icon" || key === "type" || key === "datasetId") return [];
   if (typeof value === "string") return [value];

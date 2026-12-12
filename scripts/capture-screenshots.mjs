@@ -7,7 +7,7 @@ const base = process.env.BASE_URL ?? "http://127.0.0.1:3217";
 const out = process.env.OUT_DIR ?? "docs/evidence/screenshots";
 const routes = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["/", "/about", "/about/values", "/investment-approach", "/investment-approach/strategic-asset-allocation", "/strategies", "/strategies/multi-strategy", "/strategies/fixed-income", "/insights", "/insights/raising-the-bar-for-diversification", "/responsibility", "/contact", "/investor-access", "/search?q=risk", "/privacy-policy", "/this-page-does-not-exist"];
+  : ["/", "/about", "/about/values", "/investment-approach", "/investment-approach/strategic-asset-allocation", "/strategies", "/strategies/multi-strategy", "/strategies/fixed-income", "/insights", "/insights/raising-the-bar-for-diversification", "/responsibility", "/contact", "/search?q=risk", "/privacy-policy", "/this-page-does-not-exist"];
 const viewports = { desktop: { width: 1440, height: 900 }, mobile: { width: 390, height: 844 } };
 
 mkdirSync(out, { recursive: true });

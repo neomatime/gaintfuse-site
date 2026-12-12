@@ -8,26 +8,22 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { art } from "@/components/ui/art";
 import { accessChoices, type MenuSection } from "@/content/navigation";
 
-type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; access: boolean; accessUrl: string | null; search: boolean };
+type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; accessUrl: string | null; search: boolean };
 
 const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 /**
- * Sign-in is never part of this website. With a client-confirmed provider address the choices leave the
- * site for it; until then they lead to a page that says online access is not yet available.
+ * Sign-in is never part of this website. The investor choices appear only when a client-confirmed provider
+ * address is configured, and each one leaves the site for it (noting the investor type).
  */
-function AccessLink({ url, type, className, onClick, children }: { url: string | null; type: string; className: string; onClick?: () => void; children: ReactNode }) {
-  if (url) {
-    const target = new URL(url);
-    target.searchParams.set("type", type);
-    return <a href={target.href} rel="noopener noreferrer" className={className} onClick={onClick}>{children}</a>;
-  }
-  return (
-    <Link href="/investor-access" className={className} onClick={onClick}>{children}</Link>
-  );
+function AccessLink({ url, type, className, onClick, children }: { url: string; type: string; className: string; onClick?: () => void; children: ReactNode }) {
+  const target = new URL(url);
+  target.searchParams.set("type", type);
+  return <a href={target.href} rel="noopener noreferrer" className={className} onClick={onClick}>{children}</a>;
 }
 
-export function Header({ logo, sections, contact, access, accessUrl, search }: Props) {
+export function Header({ logo, sections, contact, accessUrl, search }: Props) {
+  const access = accessUrl !== null;
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null);

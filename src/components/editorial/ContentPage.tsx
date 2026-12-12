@@ -8,7 +8,7 @@ import { RenderSection } from "./Sections";
 function crumbsFor(route: string, label: string): Crumb[] | undefined {
   if (route === "/") return undefined;
   const section = menuSections.find((s) => route.startsWith(`${s.href}/`));
-  const parent = route === "/investor-access/reset-password" ? { label: "Investor Access", href: "/investor-access" } : section && { label: section.label, href: section.href };
+  const parent = section && { label: section.label, href: section.href };
   return [{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label }];
 }
 

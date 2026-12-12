@@ -36,21 +36,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   Contact us
                 </Link>
               )}
-              {nav.access &&
-                (siteConfig.investorAccessUrl ? (
-                  <a href={siteConfig.investorAccessUrl} rel="noopener noreferrer" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
-                    Investor access
-                  </a>
-                ) : (
-                  <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
-                    Investor access
-                  </Link>
-                ))}
+              {siteConfig.investorAccessUrl && (
+                <a href={siteConfig.investorAccessUrl} rel="noopener noreferrer" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
+                  Investor access
+                </a>
+              )}
             </div>
           </div>
         </div>
 
-        <Header logo={<Logo priority inverted />} sections={nav.sections} contact={nav.contact} access={nav.access} accessUrl={siteConfig.investorAccessUrl} search={nav.search} />
+        <Header logo={<Logo priority inverted />} sections={nav.sections} contact={nav.contact} accessUrl={siteConfig.investorAccessUrl} search={nav.search} />
       </div>
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

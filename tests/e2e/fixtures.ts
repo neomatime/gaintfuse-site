@@ -8,7 +8,7 @@ export const routes = [
   "/strategies", "/strategies/multi-strategy", "/strategies/long-short-equities", "/strategies/fixed-income", "/strategies/commodities",
   "/insights", "/insights/investment-thinking", "/insights/esg-sustainability", "/insights/raising-the-bar-for-diversification",
   "/responsibility", "/responsibility/esg-impact-investing", "/responsibility/stewardship-governance", "/responsibility/net-zero",
-  "/responsibility/community-impact", "/contact", "/investor-access", "/investor-access/reset-password", "/search",
+  "/responsibility/community-impact", "/contact", "/search",
   "/privacy-policy", "/terms-of-use", "/investment-disclaimer",
 ];
 

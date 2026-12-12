@@ -42,8 +42,7 @@ export type Section =
   | { type: "legal"; headings: string[] }
   | { type: "contact" }
   | { type: "office" }
-  | { type: "performance"; datasetId: string }
-  | { type: "access"; mode: "sign-in" | "recovery" };
+  | { type: "performance"; datasetId: string };
 
 export type PageRecord = {
   id: string;

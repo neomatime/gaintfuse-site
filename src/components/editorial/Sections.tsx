@@ -15,7 +15,6 @@ import type { ArtKey, Item, Section } from "@/content/types";
 
 import { ContactPreview } from "@/features/contact/ContactPreview";
 import { ArticleList } from "@/features/insights/ArticleList";
-import { AccessPanel } from "@/features/investor-access/AccessPanel";
 import { getCompany, getDataset, getPerformance } from "@/lib/content";
 
 type Of<T extends Section["type"]> = Extract<Section, { type: T }>;
@@ -415,12 +414,6 @@ export function RenderSection({ section }: { section: Section }) {
       const dataset = getPerformance(section.datasetId);
       return dataset ? <Performance dataset={dataset} /> : null;
     }
-    case "access":
-      return (
-        <div className="site-container py-12 lg:py-16">
-          <AccessPanel mode={section.mode} />
-        </div>
-      );
     case "articles":
       return (
         <div className="site-container section-pad">

@@ -59,35 +59,13 @@ test.describe("desktop", () => {
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBeLessThanOrEqual(0);
   });
 
-  test("the investor access button opens the choices, and none of them signs in on this website", async ({ page }) => {
+  test("this website has no investor access page, form or entry point of its own", async ({ page }) => {
+    const gone = await page.goto("/investor-access");
+    expect(gone?.status()).toBe(404);
     await page.goto("/about");
-    const trigger = page.getByRole("button", { name: "Investor access" });
-    await trigger.hover();
-    await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    const menu = page.locator("#menu-access");
-    await expect(menu.getByRole("link")).toHaveCount(4);
-    await menu.getByRole("link", { name: /Wealth and individual investors/ }).click();
-    await expect(page).toHaveURL(/\/investor-access$/);
-    await expect(page.getByRole("heading", { name: "Online access is not yet available." })).toBeVisible();
-    await expect(page.locator("main input, main [role=tab], main form")).toHaveCount(0);
-  });
-
-  test("the phone menu offers the same investor access choices", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/about");
-    await page.getByRole("button", { name: "Open navigation" }).click();
-    const drawer = page.getByRole("dialog", { name: "Site navigation" });
-    await drawer.getByText("Investor access").click();
-    await expect(drawer.getByRole("link", { name: /Institutional investors/ })).toBeVisible();
-    await drawer.getByRole("link", { name: /Media/ }).click();
-    await expect(page).toHaveURL(/\/investor-access$/);
-    await expect(page.getByRole("heading", { name: "Online access is not yet available." })).toBeVisible();
-  });
-
-  test("investor access collects nothing", async ({ page }) => {
-    await page.goto("/investor-access");
+    // Choices appear only once a client-confirmed provider address is configured, which a normal build has not.
+    await expect(page.getByRole("button", { name: "Investor access" })).toHaveCount(0);
     await expect(page.locator("input[type=password]")).toHaveCount(0);
-    for (const input of await page.locator("main input").all()) await expect(input).toBeDisabled();
   });
 
   test("contact details, map and social links are present", async ({ page }) => {

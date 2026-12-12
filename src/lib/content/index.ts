@@ -37,7 +37,6 @@ export function getNavigation() {
       .filter((s) => s.links.length > 0),
     legal: legalLinks.filter((l) => routeVisible(l.href)),
     contact: routeVisible("/contact"),
-    access: routeVisible("/investor-access"),
     search: routeVisible("/search"),
   };
 }
