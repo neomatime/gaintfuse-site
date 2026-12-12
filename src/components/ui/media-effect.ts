@@ -11,3 +11,12 @@ export function mediaEffect(seed: string, index = 0): { "data-media": (typeof ef
   const start = [...seed].reduce((sum, letter) => sum + letter.charCodeAt(0), 0);
   return { "data-media": effects[(start + index) % effects.length], style: { "--media-shift": `${(index % 4) * 4}%` } as CSSProperties };
 }
+
+/** Uneven on purpose, so a row of cards does not read as a simple alternation. */
+const cardOrder = ["from-top", "from-bottom", "from-bottom", "from-top", "from-bottom", "from-top"] as const;
+
+/** Card pictures wipe in from the top or the bottom as they are scrolled to. */
+export function cardEffect(index: number): { "data-media": (typeof cardOrder)[number]; style: CSSProperties } {
+  return { "data-media": cardOrder[index % cardOrder.length], style: { "--media-shift": `${(index % 4) * 6}%` } as CSSProperties };
+}
+

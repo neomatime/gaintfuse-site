@@ -118,12 +118,12 @@ test.describe("desktop", () => {
     await expect(page.getByRole("navigation", { name: "Main" })).toBeInViewport();
   });
 
-  test("pictures show whole on arrival and only recede as they leave, each in its own way", async ({ page }) => {
+  test("card pictures wipe in from the top or the bottom and are whole once in view", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator("main li [data-media]");
     const effects = await cards.evaluateAll((all) => all.map((a) => a.getAttribute("data-media")));
     expect(effects.length).toBeGreaterThanOrEqual(4);
-    expect(new Set(effects.slice(0, 4)).size).toBe(4);
+    expect(new Set(effects.slice(0, 4))).toEqual(new Set(["from-top", "from-bottom"]));
 
     // Put the first card at a given height on screen and read how its picture looks.
     const lookAt = (fraction: number) =>
@@ -134,10 +134,10 @@ test.describe("desktop", () => {
         const style = getComputedStyle(card.querySelector("img")!);
         return `${style.opacity} ${style.clipPath} ${style.transform}`;
       }, fraction);
-    // Entering from below, and settled in view: the picture is whole both times.
+    // Arriving from below it is still being revealed; settled in view it is whole.
     const entering = await lookAt(0.97);
     const settled = await lookAt(0.3);
-    expect(entering).toBe(settled);
+    expect(entering).not.toBe(settled);
     expect(settled).toMatch(/^1 /);
     // Leaving through the top it recedes, and scrolling back restores it.
     expect(await lookAt(-0.25)).not.toBe(settled);

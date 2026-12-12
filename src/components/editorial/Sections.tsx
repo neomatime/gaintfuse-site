@@ -10,7 +10,7 @@ import { Office } from "@/components/editorial/Office";
 import { art } from "@/components/ui/art";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Icon } from "@/components/ui/Icon";
-import { mediaEffect } from "@/components/ui/media-effect";
+import { cardEffect, mediaEffect } from "@/components/ui/media-effect";
 import type { ArtKey, Item, Section } from "@/content/types";
 
 import { ContactPreview } from "@/features/contact/ContactPreview";
@@ -152,7 +152,7 @@ function Grid({ heading, items, variant }: Of<"grid">) {
   );
 }
 
-function Card({ item, compact, effect, dark, index }: { item: Item; compact: boolean; effect: ReturnType<typeof mediaEffect>; dark: boolean; index: number }) {
+function Card({ item, compact, effect, dark, index }: { item: Item; compact: boolean; effect: ReturnType<typeof cardEffect>; dark: boolean; index: number }) {
   if (item.art) {
     // Picture first, with nothing laid over it: the caption sits below on the page itself.
     const caption = (
@@ -202,7 +202,7 @@ function Cards({ eyebrow, heading, intro, link, items, columns, dark }: Of<"card
     <ul data-stagger className={`grid gap-3 ${compact ? "grid-cols-1 min-[26rem]:grid-cols-2 lg:grid-cols-4" : columnsFor[columns ?? items.length]}`}>
       {items.map((item, i) => (
         <li key={item.title} className={compact ? "min-[26rem]:even:mt-10" : undefined}>
-          <Card item={item} compact={compact} effect={mediaEffect(items[0].title, i)} dark={Boolean(dark)} index={i} />
+          <Card item={item} compact={compact} effect={cardEffect(i)} dark={Boolean(dark)} index={i} />
         </li>
       ))}
     </ul>
