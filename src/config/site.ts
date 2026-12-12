@@ -31,6 +31,22 @@ export function approvedExternalUrl(value: string | undefined, hosts: readonly s
   return url.href;
 }
 
+/**
+ * Development only: lets a reviewer point the investor choices at the separate local demo app
+ * (http://localhost:PORT). Never applies to uat or production, and never to any other host.
+ */
+export function localDemoUrl(value: string | undefined, stage: string): string | null {
+  if (!value || stage !== "development") return null;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "http:" || url.hostname !== "localhost" || url.username || url.password) return null;
+  return url.href;
+}
+
 export function readConfig(env: Record<string, string | undefined> = process.env) {
   const parsed = envSchema.parse(env);
   const production = parsed.DEPLOYMENT_STAGE === "production";
@@ -39,7 +55,7 @@ export function readConfig(env: Record<string, string | undefined> = process.env
     stage: parsed.DEPLOYMENT_STAGE,
     production,
     origin: parsed.SITE_ORIGIN?.replace(/\/$/, "") ?? null,
-    investorAccessUrl: approvedExternalUrl(parsed.INVESTOR_ACCESS_URL, APPROVED_INVESTOR_HOSTS),
+    investorAccessUrl: approvedExternalUrl(parsed.INVESTOR_ACCESS_URL, APPROVED_INVESTOR_HOSTS) ?? localDemoUrl(parsed.INVESTOR_ACCESS_URL, parsed.DEPLOYMENT_STAGE),
     investorRecoveryUrl: approvedExternalUrl(parsed.INVESTOR_RECOVERY_URL, APPROVED_INVESTOR_HOSTS),
     contactEmail: parsed.CONTACT_MODE === "approved-mailto" ? (parsed.CONTACT_PUBLIC_EMAIL ?? null) : null,
   };

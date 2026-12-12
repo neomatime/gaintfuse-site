@@ -16,10 +16,13 @@ const within = (pathname: string, href: string) => pathname === href || pathname
  * Sign-in is never part of this website. With a client-confirmed provider address the choices leave the
  * site for it; until then they lead to a page that says online access is not yet available.
  */
-function AccessLink({ url, className, onClick, children }: { url: string | null; className: string; onClick?: () => void; children: ReactNode }) {
-  return url ? (
-    <a href={url} rel="noopener noreferrer" className={className} onClick={onClick}>{children}</a>
-  ) : (
+function AccessLink({ url, type, className, onClick, children }: { url: string | null; type: string; className: string; onClick?: () => void; children: ReactNode }) {
+  if (url) {
+    const target = new URL(url);
+    target.searchParams.set("type", type);
+    return <a href={target.href} rel="noopener noreferrer" className={className} onClick={onClick}>{children}</a>;
+  }
+  return (
     <Link href="/investor-access" className={className} onClick={onClick}>{children}</Link>
   );
 }
@@ -211,7 +214,7 @@ export function Header({ logo, sections, contact, access, accessUrl, search }: P
                 <ul className="grid w-[32rem] grid-cols-1 content-start pl-10">
                   {accessChoices.map((choice, i) => (
                     <li key={choice.id} className="border-b border-white/15">
-                      <AccessLink url={accessUrl} className="menu-link group flex min-h-14 items-center gap-4 py-2 hover:text-accent-light" onClick={() => show(null)}>
+                      <AccessLink url={accessUrl} type={choice.id} className="menu-link group flex min-h-14 items-center gap-4 py-2 hover:text-accent-light" onClick={() => show(null)}>
                         <span aria-hidden="true" className="w-6 shrink-0 text-xs font-semibold tracking-[0.14em] text-ember tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm">{choice.label}</span>
@@ -271,7 +274,7 @@ export function Header({ logo, sections, contact, access, accessUrl, search }: P
               <ul className="px-4 pb-3">
                 {accessChoices.map((choice) => (
                   <li key={choice.id} className="border-t border-white/15">
-                    <AccessLink url={accessUrl} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
+                    <AccessLink url={accessUrl} type={choice.id} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
                       {choice.label}
                       <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
                     </AccessLink>

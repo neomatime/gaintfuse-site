@@ -74,3 +74,16 @@ describe("configuration", () => {
     }
   });
 });
+
+describe("local investor demo address", () => {
+  const read = (stage: string, value: string) => readConfig({ DEPLOYMENT_STAGE: stage, SITE_ORIGIN: "https://example.com", INVESTOR_ACCESS_URL: value }).investorAccessUrl;
+  it("is accepted only in development, only for http://localhost", () => {
+    expect(read("development", "http://localhost:3300")).toBe("http://localhost:3300/");
+    expect(read("uat", "http://localhost:3300")).toBeNull();
+    expect(read("production", "http://localhost:3300")).toBeNull();
+    expect(read("development", "http://localhost.evil.com:3300")).toBeNull();
+    expect(read("development", "http://user:pass@localhost:3300")).toBeNull();
+    expect(read("development", "http://example.com")).toBeNull();
+    expect(read("development", "https://example.com")).toBeNull();
+  });
+});
