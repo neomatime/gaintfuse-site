@@ -41,21 +41,44 @@ test.describe("desktop", () => {
     await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toContainText("for “risk”");
   });
 
-  test("the contact form validates and never sends anything", async ({ page }) => {
+  test("the contact form validates each stage and never sends anything", async ({ page }) => {
     await page.goto("/contact");
     const sent: string[] = [];
     page.on("request", (r) => r.method() !== "GET" && sent.push(`${r.method()} ${r.url()}`));
-    await page.getByRole("button", { name: "Check enquiry" }).click();
-    await expect(page.getByRole("alert").filter({ hasText: "Please check" })).toBeFocused();
-    await expect(page.getByLabel("Message")).toHaveAttribute("aria-invalid", "true");
-    await page.getByLabel("Name").fill("Test Person");
-    await page.getByLabel("Email address").fill("test@example.invalid");
-    await page.getByRole("combobox", { name: "Subject" }).click();
-    await page.getByRole("option", { name: "General enquiry" }).click();
-    await page.getByLabel("Message").fill("A made-up test message.");
-    await page.getByRole("button", { name: "Check enquiry" }).click();
+    const form = page.getByRole("form", { name: "Send an enquiry" });
+    const next = form.getByRole("button", { name: "Continue" });
+    const alert = form.getByRole("alert");
+
+    await next.click();
+    await expect(alert).toBeFocused();
+    await form.getByRole("radio", { name: "Institutional investors" }).check();
+    await next.click();
+
+    await next.click();
+    await expect(alert).toBeFocused();
+    await expect(form.getByLabel("Message")).toHaveAttribute("aria-invalid", "true");
+    await form.getByRole("combobox", { name: "Area of interest" }).click();
+    await page.getByRole("option", { name: "Fixed Income" }).click();
+    await form.getByLabel("Message").fill("A made-up test message.");
+    await next.click();
+
+    await form.getByLabel("Name").fill("Test Person");
+    await form.getByLabel("Email address").fill("test@example.invalid");
+    await next.click();
+    await expect(form.getByLabel("Organisation")).toHaveAttribute("aria-invalid", "true");
+    await form.getByLabel("Organisation").fill("Example Fund");
+    await next.click();
+
+    // Going back to correct something keeps what was typed.
+    await expect(form.getByRole("definition").filter({ hasText: "Fixed Income" })).toBeVisible();
+    await form.getByRole("button", { name: "Back" }).click();
+    await expect(form.getByLabel("Name")).toHaveValue("Test Person");
+    await next.click();
+    await form.getByRole("button", { name: "Check enquiry" }).click();
+
     await expect(page.getByText("nothing was sent or saved")).toBeVisible();
     expect(sent).toEqual([]);
+    expect(page.url()).not.toContain("?");
     // The only thing this site may store is the cookie-notice choice; the enquiry itself is never kept.
     expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => k !== "gf-consent"))).toEqual([]);
   });

@@ -25,9 +25,14 @@ describe("search", () => {
 });
 
 describe("enquiry validation", () => {
-  const valid = { name: "Test", email: "t@example.invalid", organisation: "", subject: "General enquiry", message: "Hello" };
+  const valid = { audience: "wealth", interest: "General enquiry", message: "Hello", name: "Test", email: "t@example.invalid", phone: "", organisation: "", contactMethod: "Email" };
   it("accepts a complete enquiry", () => expect(validateEnquiry(valid)).toEqual({}));
   it("reports each problem", () => {
-    expect(Object.keys(validateEnquiry({ name: " ", email: "nope", organisation: "x".repeat(121), subject: "", message: "x".repeat(2001) })).sort()).toEqual(["email", "message", "name", "organisation", "subject"]);
+    const bad = { audience: "", interest: "", message: "x".repeat(2001), name: " ", email: "nope", phone: "abc", organisation: "x".repeat(121), contactMethod: "Post" };
+    expect(Object.keys(validateEnquiry(bad)).sort()).toEqual(Object.keys(bad).sort());
+  });
+  it("asks for a phone number or organisation only when they are needed", () => {
+    expect(Object.keys(validateEnquiry({ ...valid, contactMethod: "Phone" }))).toEqual(["phone"]);
+    expect(Object.keys(validateEnquiry({ ...valid, audience: "institutional" }))).toEqual(["organisation"]);
   });
 });

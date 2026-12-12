@@ -22,8 +22,13 @@ test("axe: open menu, dropdown, drawer and form errors", async ({ page }) => {
   await page.getByRole("button", { name: "Strategies menu" }).click();
   expect(summary((await scan(page)).violations)).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Check enquiry" }).click();
-  await page.getByRole("combobox", { name: "Subject" }).click();
+  // The enquiry form: errors on the first stage, then the list on the second.
+  await page.getByRole("button", { name: "Continue" }).click();
+  expect(summary((await scan(page)).violations)).toEqual([]);
+  await page.getByRole("radio", { name: "Media" }).check();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("combobox", { name: "Area of interest" }).click();
   expect(summary((await scan(page)).violations)).toEqual([]);
   await page.keyboard.press("Escape");
   await page.setViewportSize({ width: 390, height: 844 });
