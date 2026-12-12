@@ -24,7 +24,7 @@ Provisional layouts: breadcrumbs and a "Provisional layout, pending design appro
 |---|---|
 | Lint, typecheck | pass |
 | Unit tests | 20 of 20 pass (11 Dec 2026) |
-| E2E + axe | 84 of 84 pass (local production build, 11 Dec 2026, after the film section) |
+| E2E + axe | 87 of 87 pass (local production build, 12 Dec 2026, after the investor access changes; run without the local-only demo setting, as CI and Vercel build) |
 | Secret scan | no matches (11 Dec 2026) |
 | Dependency audit | no known vulnerabilities (11 Dec 2026) |
 | Production gate (production-stage build, nothing approved) | pass, 455 files, no draft content |
@@ -38,7 +38,7 @@ Accessibility: axe reports no violations on audited routes. A scripted keyboard 
 
 Not executed: field performance, manual accessibility, cross-browser beyond Edge, Firefox (scroll-driven effects degrade to static images), real-device testing.
 
-CI: GitHub Actions run 48881956452 (commit 9e799b0) passed on 11 December 2026 (lint, typecheck, unit, secret scan, audit, build, e2e on Linux with Chromium). Of the last 14 runs, 13 passed; the run for a868b2b failed on an intermittent e2e timeout (the loading screen could intercept a click), fixed in 0151215 by making it ignore pointer events. Vercel built all 14 corresponding commits (state READY). Branch protection and protected review are not configured.
+CI: GitHub Actions run 48964249031 (commit b0b2080) passed on 12 December 2026 (lint, typecheck, unit, secret scan, audit, build, e2e on Linux with Chromium). The last 14 runs (9e799b0 to b0b2080) all passed; the earlier run for a868b2b failed on an intermittent e2e timeout (the loading screen could intercept a click), fixed in 0151215 by making it ignore pointer events. Vercel built every commit checked to date, including the 12 most recent (3cbeb04 to b0b2080), all READY. Branch protection and protected review are not configured.
 
 ## 5. Governance
 
