@@ -13,6 +13,9 @@ import { siteConfig } from "@/config/site";
 import { whatsappUrl } from "@/content/company";
 import { getCompany, getNavigation } from "@/lib/content";
 
+/** The chat assistant is built but switched off for now; set to true to show it again. */
+const SHOW_ASSISTANT: boolean = false;
+
 export function SiteShell({ children }: { children: ReactNode }) {
   const nav = getNavigation();
   const company = getCompany();
@@ -58,7 +61,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </main>
 
       <Footer />
-      {company && (
+      {SHOW_ASSISTANT && company && (
         <ChatAssistant
           context={{
           summary: company.summary,
