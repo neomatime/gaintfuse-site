@@ -105,7 +105,7 @@ export function ScrollReveal() {
       },
       { rootMargin: "0px 0px -35% 0px" },
     );
-    document.querySelectorAll("[data-cover]").forEach((el) => covers.observe(el));
+    document.querySelectorAll("[data-cover], [data-draw]").forEach((el) => covers.observe(el));
 
     targets.forEach((_, el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;

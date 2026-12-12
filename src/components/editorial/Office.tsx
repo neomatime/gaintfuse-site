@@ -1,7 +1,7 @@
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ReactNode } from "react";
-import { MapEmbed } from "@/components/editorial/MapEmbed";
-import { directionsUrl, mapEmbedUrl } from "@/content/company";
+import { OfficeMap } from "@/components/editorial/OfficeMap";
+import { directionsUrl } from "@/content/company";
 import { getCompany } from "@/lib/content";
 
 function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
@@ -16,12 +16,12 @@ function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
 const icon = { "aria-hidden": true, className: "size-4.5", strokeWidth: 1.5 } as const;
 const link = "transition-colors hover:text-accent-light";
 
-/** Office panel beside an embedded map. The map is Google's, sandboxed, and loads only after the visitor accepts third-party content. */
+/** Office panel beside a drawn street map of the area. */
 export function Office() {
   const company = getCompany();
   if (!company) return null;
   return (
-    <div className="grid lg:grid-cols-[2fr_3fr]">
+    <div className="grid bg-teal-950 lg:grid-cols-[2fr_3fr]">
       <div className="on-dark section-pad bg-teal-950 px-(--gutter) text-white">
         <div data-reveal>
           <p className="eyebrow text-accent-light">Our office</p>
@@ -55,7 +55,7 @@ export function Office() {
           </a>
         </div>
       </div>
-      <MapEmbed title={`Map showing ${company.address.join(", ")}`} src={mapEmbedUrl} directions={directionsUrl} />
+      <OfficeMap address={company.address.join(", ")} directions={directionsUrl} />
     </div>
   );
 }

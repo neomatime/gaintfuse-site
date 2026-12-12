@@ -519,15 +519,6 @@
     animation: icon-float 3.2s ease-in-out infinite;
   }
 
-  .map-frame {
-    filter: grayscale(0.55) contrast(1.02);
-    transition: filter 0.8s var(--ease-entrance);
-  }
-  .map-frame:hover,
-  .map-frame:focus {
-    filter: none;
-  }
-
   /* First-visit loading screen: the pulsing icon, then a fade. */
   .splash {
     position: fixed;
@@ -935,4 +926,17 @@ body:has(.gf-launch[aria-expanded="true"]) .scroll-button { display: none; }
   [data-cover="from-top"][data-open]::after { clip-path: inset(100% 0 0 0); }
   [data-cover="from-bottom"][data-open]::after { clip-path: inset(0 0 100% 0); }
   [data-steady] [data-cover]::after { display: none; }
+}
+
+/* The office map draws its streets, then shows the names and the marker. Without scripting, or with reduced motion, it is simply there. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .office-map-road { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.6s var(--ease-cinematic); }
+  .office-map-late { opacity: 0; transition: opacity 0.9s ease 1.4s; }
+  .office-map[data-open] .office-map-road { stroke-dashoffset: 0; }
+  .office-map[data-open] .office-map-late { opacity: 1; }
+  .office-map-pulse { animation: office-pulse 2.8s ease-out infinite; }
+}
+@keyframes office-pulse {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.2); }
 }

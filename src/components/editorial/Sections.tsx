@@ -360,7 +360,7 @@ function Contact() {
   const circle = "grid size-11 shrink-0 place-items-center rounded-full border border-white/30";
   const row = "flex items-center gap-4 transition-colors hover:text-accent-light";
   return (
-    <div className="grid lg:grid-cols-[2fr_3fr]">
+    <div className="grid bg-teal-950 lg:grid-cols-[2fr_3fr]">
       <div className="on-dark section-pad bg-teal-950 px-(--gutter) text-white">
         <p className="eyebrow text-accent-light">Get in touch</p>
         <h2 className="heading mt-4">Speak to our team.</h2>
@@ -385,13 +385,13 @@ function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-8 flex min-h-12 max-w-[26rem] items-center justify-between gap-3 border border-ember px-5 text-xs font-semibold tracking-[0.12em] text-ember uppercase transition-colors hover:bg-ember hover:text-teal-975"
+              className="button mt-8 flex w-full max-w-[26rem] border-ember text-ember hover:text-teal-950"
             >
               <span className="flex items-center gap-3">
-                <MessageCircle aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.5} />
+                <MessageCircle aria-hidden="true" className="size-4.5 shrink-0 transform-none!" strokeWidth={1.5} />
                 Chat on WhatsApp
               </span>
-              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight aria-hidden="true" className="size-4" />
             </a>
           </>
         )}

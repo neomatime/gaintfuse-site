@@ -12,7 +12,7 @@ const csp = [
   "img-src 'self' data:",
   "font-src 'self'",
   // Third-party frames: the office map (contact) and the Multi-Strategy film, which loads only after play.
-  "frame-src https://www.google.com https://www.youtube-nocookie.com",
+  "frame-src https://www.youtube-nocookie.com",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",

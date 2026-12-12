@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The visitor's choice about third-party content (the Google map). It is kept on this device only,
+ * Whether the visitor has read the cookie notice. It is kept on this device only,
  * in localStorage, and is never sent anywhere. The website itself sets no analytics or advertising
  * cookies. "unknown" is also what the server renders, so nothing shows until the browser has read it.
  */

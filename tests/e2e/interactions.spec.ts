@@ -71,8 +71,10 @@ test.describe("desktop", () => {
 
   test("contact details, map and social links are present", async ({ page }) => {
     await page.goto("/contact");
-    await page.getByRole("button", { name: "Load the map" }).click();
-    await expect(page.locator("iframe")).toHaveAttribute("src", /google\.com\/maps\?q=155/);
+    // The map is drawn by the site itself: no third-party frame.
+    await expect(page.getByRole("img", { name: /Street map showing 155 West Street/ })).toBeVisible();
+    await expect(page.locator("iframe")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Open in Google Maps/ })).toHaveAttribute("href", /google\.com\/maps\/dir/);
     await expect(page.getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute("href", "https://wa.me/27724166083");
     await expect(page.getByRole("main").getByRole("link", { name: "+27 72 416 6083" }).first()).toHaveAttribute("href", "tel:+27724166083");
     await expect(page.getByRole("contentinfo").getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com\/company\/giantfuse/);
@@ -81,20 +83,16 @@ test.describe("desktop", () => {
 
   test.describe("cookie notice", () => {
     test.use({ showConsentNotice: true });
-    test("nothing third-party loads until accepted, the choice is remembered and can be changed", async ({ page }) => {
-    await page.goto("/contact");
-    const notice = page.getByRole("region", { name: "Cookies and third-party content" });
-    await expect(notice).toBeVisible();
-    await expect(page.locator("iframe")).toHaveCount(0);
-    await notice.getByRole("button", { name: "Decline" }).click();
-    await expect(notice).toBeHidden();
-    await expect(page.locator("iframe")).toHaveCount(0);
-    await page.reload();
-    await expect(notice).toBeHidden();
-    await page.getByRole("button", { name: "Cookie settings" }).click();
-    await expect(notice).toBeVisible();
-    await notice.getByRole("button", { name: "Accept" }).click();
-    await expect(page.locator("iframe")).toHaveCount(1);
+    test("the notice is dismissed once, remembered, and can be reopened", async ({ page }) => {
+      await page.goto("/contact");
+      const notice = page.getByRole("region", { name: "Cookies and privacy" });
+      await expect(notice).toBeVisible();
+      await notice.getByRole("button", { name: "Got it" }).click();
+      await expect(notice).toBeHidden();
+      await page.reload();
+      await expect(notice).toBeHidden();
+      await page.getByRole("button", { name: "Cookie settings" }).click();
+      await expect(notice).toBeVisible();
     });
   });
 

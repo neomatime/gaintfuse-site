@@ -45,7 +45,7 @@ test("security and preview headers are sent", async ({ request }) => {
     const headers = (await request.get(path)).headers();
     expect(headers["content-security-policy"]).toContain("object-src 'none'");
     expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
-    expect(headers["content-security-policy"]).toContain("frame-src https://www.google.com");
+    expect(headers["content-security-policy"]).toContain("frame-src https://www.youtube-nocookie.com");
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
     expect(headers["x-robots-tag"]).toContain("noindex");
