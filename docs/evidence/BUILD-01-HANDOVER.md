@@ -121,18 +121,10 @@ Known items to look at closely: the Google map frame on Contact manages its own 
 
 Sign-off: reviewer, date, tools and versions, and any failures raised as defects against the matrix rows above. Conformance to WCAG 2.2 AA may be claimed only after this checklist and a compliance review.
 
-## 10. Investor access: what is built and a proposed look for a later phase
+## 10. Investor access: sign-in lives outside this website
 
-**Built (preview only).** Hovering, clicking or tabbing to the Investor access button expands the navigation bar with four choices (Institutional investors, Wealth and individual investors, Media, Someone else); the phone menu offers the same four. Each choice leads to `/investor-access?type=...`, which shows Log in and Register tabs and notes the choice. Every field is disabled, there is no password input, and nothing is sent or stored. Without a confirmed provider link, production builds show only "Online access is not yet available". Covered by end-to-end tests (hover, choose, tabs, disabled fields, phone menu).
+**What the website does.** Hovering, clicking or tabbing to the Investor access button expands the navigation bar with four choices (Institutional investors, Wealth and individual investors, Media, Someone else); the phone menu offers the same four. This website has no login, registration, password or recovery form, and no investor area. When the client has confirmed its investor provider and that host is added to the allowlist in `src/config/site.ts` (`INVESTOR_ACCESS_URL`), the choices and the top-bar link send the investor to the provider's own login page. Until then they lead to `/investor-access`, which says online access is not yet available and offers the contact page. Covered by end-to-end tests (hover, choose, phone menu, no inputs or forms on the page).
 
-**Not built, by design.** The brief does not allow investor accounts, real investor information or fake authentication, so the page an investor would see after logging in does not exist on this site. It is expected to be the client's own provider, which this website links to through the allowlisted address in `src/config/site.ts`.
+**Open decision for the client.** Confirm the provider and its login address, and whether each investor type has its own login page (the site currently uses one address for all four choices; per-type addresses would be a small change). Confirm what the Media and Someone else choices should do, since a journalist or enquirer has no investor account; the Contact page may suit them better.
 
-**Proposed look, if that area is ever built or briefed to the provider** (a sketch with placeholder values only; not reviewed or approved by the client):
-
-- Deep teal top bar with the Giantfuse mark, the investor's name and Log out; tabs for Overview, Documents, Statements, Messages and Profile; orange line on the active tab.
-- Overview: a welcome line and three small tiles (value of holdings, the date it is as at, strategies held). Figures must come from the provider's verified data, never from this website.
-- Documents as the largest block: quarterly statements, fact sheets, tax certificates and agreements, each with a download.
-- A named Giantfuse contact with a "Send a message" action.
-- A short "Latest from Giantfuse" list linking to published insights.
-
-Before any of this is built the client must confirm the provider, the data it will show, and the privacy, security and compliance sign-off for handling investor information. Those are decisions for the client, not for the website build.
+**The portal itself.** The page an investor sees after signing in belongs to the provider's separate web application, not to this website, and its look is set there. Notes for briefing the provider, a sketch only and not approved by the client: deep teal top bar with the Giantfuse mark, the investor's name and Log out; tabs for Overview, Documents, Statements, Messages and Profile; a welcome line with three tiles (value of holdings, as-at date, strategies held) whose figures come only from verified data; documents as the largest block (statements, fact sheets, tax certificates, agreements); a named Giantfuse contact with a message action; a short list of latest insights. Privacy, security and compliance sign-off for handling investor information is the client's and provider's to give.

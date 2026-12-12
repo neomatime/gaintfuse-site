@@ -6,6 +6,7 @@ import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
 import { Header } from "@/components/navigation/Header";
 import { Logo } from "@/components/ui/Logo";
+import { siteConfig } from "@/config/site";
 import { getNavigation } from "@/lib/content";
 
 export function SiteShell({ children }: { children: ReactNode }) {
@@ -35,16 +36,21 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   Contact us
                 </Link>
               )}
-              {nav.access && (
-                <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
-                  Investor access
-                </Link>
-              )}
+              {nav.access &&
+                (siteConfig.investorAccessUrl ? (
+                  <a href={siteConfig.investorAccessUrl} rel="noopener noreferrer" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
+                    Investor access
+                  </a>
+                ) : (
+                  <Link href="/investor-access" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
+                    Investor access
+                  </Link>
+                ))}
             </div>
           </div>
         </div>
 
-        <Header logo={<Logo priority inverted />} sections={nav.sections} contact={nav.contact} access={nav.access} search={nav.search} />
+        <Header logo={<Logo priority inverted />} sections={nav.sections} contact={nav.contact} access={nav.access} accessUrl={siteConfig.investorAccessUrl} search={nav.search} />
       </div>
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">

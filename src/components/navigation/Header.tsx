@@ -8,11 +8,23 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { art } from "@/components/ui/art";
 import { accessChoices, type MenuSection } from "@/content/navigation";
 
-type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; access: boolean; search: boolean };
+type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; access: boolean; accessUrl: string | null; search: boolean };
 
 const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-export function Header({ logo, sections, contact, access, search }: Props) {
+/**
+ * Sign-in is never part of this website. With a client-confirmed provider address the choices leave the
+ * site for it; until then they lead to a page that says online access is not yet available.
+ */
+function AccessLink({ url, className, onClick, children }: { url: string | null; className: string; onClick?: () => void; children: ReactNode }) {
+  return url ? (
+    <a href={url} rel="noopener noreferrer" className={className} onClick={onClick}>{children}</a>
+  ) : (
+    <Link href="/investor-access" className={className} onClick={onClick}>{children}</Link>
+  );
+}
+
+export function Header({ logo, sections, contact, access, accessUrl, search }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null);
@@ -199,14 +211,14 @@ export function Header({ logo, sections, contact, access, search }: Props) {
                 <ul className="grid w-[32rem] grid-cols-1 content-start pl-10">
                   {accessChoices.map((choice, i) => (
                     <li key={choice.id} className="border-b border-white/15">
-                      <Link href={`/investor-access?type=${choice.id}`} className="menu-link group flex min-h-14 items-center gap-4 py-2 hover:text-accent-light" onClick={() => show(null)}>
+                      <AccessLink url={accessUrl} className="menu-link group flex min-h-14 items-center gap-4 py-2 hover:text-accent-light" onClick={() => show(null)}>
                         <span aria-hidden="true" className="w-6 shrink-0 text-xs font-semibold tracking-[0.14em] text-ember tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm">{choice.label}</span>
                           <span className="block text-xs text-white/70">{choice.text}</span>
                         </span>
                         <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-                      </Link>
+                      </AccessLink>
                     </li>
                   ))}
                 </ul>
@@ -259,10 +271,10 @@ export function Header({ logo, sections, contact, access, search }: Props) {
               <ul className="px-4 pb-3">
                 {accessChoices.map((choice) => (
                   <li key={choice.id} className="border-t border-white/15">
-                    <Link href={`/investor-access?type=${choice.id}`} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
+                    <AccessLink url={accessUrl} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
                       {choice.label}
                       <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
-                    </Link>
+                    </AccessLink>
                   </li>
                 ))}
               </ul>

@@ -59,7 +59,7 @@ test.describe("desktop", () => {
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBeLessThanOrEqual(0);
   });
 
-  test("the investor access button opens the choices, and a choice leads to the sign-in page", async ({ page }) => {
+  test("the investor access button opens the choices, and none of them signs in on this website", async ({ page }) => {
     await page.goto("/about");
     const trigger = page.getByRole("button", { name: "Investor access" });
     await trigger.hover();
@@ -67,13 +67,9 @@ test.describe("desktop", () => {
     const menu = page.locator("#menu-access");
     await expect(menu.getByRole("link")).toHaveCount(4);
     await menu.getByRole("link", { name: /Wealth and individual investors/ }).click();
-    await expect(page).toHaveURL(/\/investor-access\?type=wealth/);
-    await expect(page.getByRole("tab", { name: "Log in" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.getByText("You chose Wealth and individual investors.")).toBeVisible();
-    await page.getByRole("tab", { name: "Register" }).click();
-    await expect(page.getByRole("tab", { name: "Register" })).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("input[type=password]")).toHaveCount(0);
-    for (const input of await page.locator("main input").all()) await expect(input).toBeDisabled();
+    await expect(page).toHaveURL(/\/investor-access$/);
+    await expect(page.getByRole("heading", { name: "Online access is not yet available." })).toBeVisible();
+    await expect(page.locator("main input, main [role=tab], main form")).toHaveCount(0);
   });
 
   test("the phone menu offers the same investor access choices", async ({ page }) => {
@@ -84,8 +80,8 @@ test.describe("desktop", () => {
     await drawer.getByText("Investor access").click();
     await expect(drawer.getByRole("link", { name: /Institutional investors/ })).toBeVisible();
     await drawer.getByRole("link", { name: /Media/ }).click();
-    await expect(page).toHaveURL(/\/investor-access\?type=media/);
-    await expect(page.getByText("You chose Media.")).toBeVisible();
+    await expect(page).toHaveURL(/\/investor-access$/);
+    await expect(page.getByRole("heading", { name: "Online access is not yet available." })).toBeVisible();
   });
 
   test("investor access collects nothing", async ({ page }) => {
