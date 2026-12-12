@@ -152,7 +152,7 @@ function Grid({ heading, items, variant }: Of<"grid">) {
   );
 }
 
-function Card({ item, compact, effect, dark }: { item: Item; compact: boolean; effect: ReturnType<typeof mediaEffect>; dark: boolean }) {
+function Card({ item, compact, effect, dark, index }: { item: Item; compact: boolean; effect: ReturnType<typeof mediaEffect>; dark: boolean; index: number }) {
   if (item.art) {
     // Picture first, with nothing laid over it: the caption sits below on the page itself.
     const caption = (
@@ -162,16 +162,22 @@ function Card({ item, compact, effect, dark }: { item: Item; compact: boolean; e
         {item.href && <ArrowRight aria-hidden="true" className="mt-3 size-5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />}
       </div>
     );
+    const marker = compact && (
+      <p aria-hidden="true" className="mb-3 flex items-center text-xs font-semibold tracking-[0.14em] text-ember-deep tabular-nums">
+        {String(index + 1).padStart(2, "0")}
+        <span className="ml-3 h-px w-8 bg-ember-deep/60 transition-[width] duration-700 ease-(--ease-cinematic) group-hover:w-16" />
+      </p>
+    );
     const frame = (
-      <div {...effect} className={`image-zoom relative overflow-clip rounded-sm ${compact ? "aspect-4/3 lg:aspect-[0.9]" : "aspect-4/3"}`}>
+      <div {...effect} className={`image-zoom relative overflow-clip rounded-sm ${compact ? "aspect-4/3 min-[26rem]:aspect-3/4" : "aspect-4/3"}`}>
         <Fill name={item.art} sizes="(min-width: 64rem) 25vw, (min-width: 40rem) 45vw, 90vw" />
       </div>
     );
     const classes = `group block ${dark ? "on-dark text-white" : ""}`;
     return item.href ? (
-      <Link href={item.href} className={classes}>{frame}{caption}</Link>
+      <Link href={item.href} className={classes}>{marker}{frame}{caption}</Link>
     ) : (
-      <div className={classes}>{frame}{caption}</div>
+      <div className={classes}>{marker}{frame}{caption}</div>
     );
   }
   const body = (
@@ -195,8 +201,8 @@ function Cards({ eyebrow, heading, intro, link, items, columns, dark }: Of<"card
   const grid = (
     <ul data-stagger className={`grid gap-3 ${compact ? "grid-cols-1 min-[26rem]:grid-cols-2 lg:grid-cols-4" : columnsFor[columns ?? items.length]}`}>
       {items.map((item, i) => (
-        <li key={item.title}>
-          <Card item={item} compact={compact} effect={mediaEffect(items[0].title, i)} dark={Boolean(dark)} />
+        <li key={item.title} className={compact ? "min-[26rem]:even:mt-10" : undefined}>
+          <Card item={item} compact={compact} effect={mediaEffect(items[0].title, i)} dark={Boolean(dark)} index={i} />
         </li>
       ))}
     </ul>
