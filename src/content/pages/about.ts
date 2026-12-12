@@ -8,7 +8,7 @@ export const aboutPages: PageRecord[] = [
     category: "About",
     description: "An alternative asset manager creating access to alternative ideas and institutional-quality managers.",
     keywords: ["company", "who we are", "alternative asset manager"],
-    sources: ["C25 p2", "C25 p4", "C25 p5", "Client website wording supplied 2026-12-11 (profile, purpose, vision, mission, values, clients, approach)"],
+    sources: ["C25 p2", "C25 p4", "C25 p5", "Client website wording supplied 2026-12-11 (profile, purpose, vision, mission, values, clients, approach)", "Award screenshot supplied 2026-12-12"],
     hero: {
       eyebrow: "About Giantfuse",
       heading: "A disciplined investment partner for long-term value.",
@@ -38,6 +38,14 @@ export const aboutPages: PageRecord[] = [
           { title: "Institutional", text: "Investor focus" },
           { title: "Alternative", text: "Investment manager" },
         ],
+      },
+      {
+        type: "award",
+        year: "2025",
+        title: "Investment Excellence Awards",
+        issuer: "Wealth & Finance",
+        text: "Giantfuse Capital Partners is one of the 2025 winners of the Investment Excellence Awards at Wealth & Finance.",
+        source: "https://wealthandfinance.digital/hall-of-fame/investment-excellence-awards-2025/",
       },
       {
         type: "pillars",

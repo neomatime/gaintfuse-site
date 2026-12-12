@@ -9,7 +9,7 @@ export const homePages: PageRecord[] = [
     description:
       "Giantfuse Capital Partners is an alternative asset manager that strives to enhance portfolio outcomes through a diversified, value-oriented and risk-controlled approach.",
     keywords: ["alternative asset manager", "multi-asset", "diversification"],
-    sources: ["C25 p2", "C25 p4", "N25 p9", "Client screenshot 2026-12-11"],
+    sources: ["C25 p2", "C25 p4", "N25 p9", "Client screenshot 2026-12-11", "Award screenshot supplied 2026-12-12"],
     // Hero wording supplied by the client on 11 December 2026.
     hero: {
       eyebrow: "Alternative investments",
@@ -37,6 +37,14 @@ export const homePages: PageRecord[] = [
         link: { label: "Learn more", href: "/about" },
       },
       { type: "performance", datasetId: "dataset-performance-client" },
+      {
+        type: "award",
+        year: "2025",
+        title: "Investment Excellence Awards",
+        issuer: "Wealth & Finance",
+        text: "Giantfuse Capital Partners is one of the 2025 winners of the Investment Excellence Awards at Wealth & Finance.",
+        source: "https://wealthandfinance.digital/hall-of-fame/investment-excellence-awards-2025/",
+      },
       {
         type: "band",
         eyebrow: "Our investment approach",

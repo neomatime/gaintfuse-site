@@ -2,6 +2,7 @@ import { ArrowRight, Check, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SiteLink";
 import { Allocation } from "@/components/data-display/Allocation";
+import { Award } from "@/components/editorial/Award";
 import { Pillars, Profile } from "@/components/editorial/AboutSections";
 import { Donut, Pyramid, Stats } from "@/components/editorial/BoardSections";
 import { Performance } from "@/components/data-display/Performance";
@@ -423,6 +424,7 @@ export function RenderSection({ section }: { section: Section }) {
     case "feature": return <Feature {...section} />;
     case "legal": return <Legal {...section} />;
     case "contact": return <Contact />;
+    case "award": return <Award {...section} />;
     case "office": return <Office />;
     case "film": return <Film {...section} />;
     case "performance": {
