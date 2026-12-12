@@ -1,6 +1,8 @@
 import { ArrowRight, Lock } from "lucide-react";
+import { Suspense } from "react";
 import Link from "@/components/ui/SiteLink";
 import { siteConfig } from "@/config/site";
+import { AccessPreview } from "./AccessPreview";
 
 /**
  * This website never authenticates anyone. Either it links to the client's verified provider
@@ -44,7 +46,13 @@ export function AccessPanel({ mode }: { mode: "sign-in" | "recovery" }) {
         </div>
       )}
 
-      {preview && (
+      {preview && signIn && (
+        <Suspense fallback={null}>
+          <AccessPreview />
+        </Suspense>
+      )}
+
+      {preview && !signIn && (
         <fieldset disabled aria-labelledby="access-heading" className="min-w-0 p-7 sm:p-9">
           <h2 id="access-heading" className="text-2xl font-light">{signIn ? "Sign in" : "Reset your password"}</h2>
           <div className="mt-4 space-y-3">

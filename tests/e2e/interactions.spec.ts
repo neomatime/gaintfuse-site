@@ -59,6 +59,23 @@ test.describe("desktop", () => {
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBeLessThanOrEqual(0);
   });
 
+  test("the investor access button opens the choices, and a choice leads to the sign-in page", async ({ page }) => {
+    await page.goto("/about");
+    const trigger = page.getByRole("button", { name: "Investor access" });
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    const menu = page.locator("#menu-access");
+    await expect(menu.getByRole("link")).toHaveCount(4);
+    await menu.getByRole("link", { name: /Wealth and individual investors/ }).click();
+    await expect(page).toHaveURL(/\/investor-access\?type=wealth/);
+    await expect(page.getByRole("tab", { name: "Log in" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("You chose Wealth and individual investors.")).toBeVisible();
+    await page.getByRole("tab", { name: "Register" }).click();
+    await expect(page.getByRole("tab", { name: "Register" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("input[type=password]")).toHaveCount(0);
+    for (const input of await page.locator("main input").all()) await expect(input).toBeDisabled();
+  });
+
   test("investor access collects nothing", async ({ page }) => {
     await page.goto("/investor-access");
     await expect(page.locator("input[type=password]")).toHaveCount(0);

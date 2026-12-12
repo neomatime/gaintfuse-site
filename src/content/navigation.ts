@@ -80,3 +80,11 @@ export const chrome = {
     { label: "Sandton, Johannesburg", text: "Monday – Friday, 08:30 – 17:00 SAST", href: "/contact" },
   ] as { label?: string; text: string; href: string }[],
 };
+
+/** Who is asking for investor access. Each choice leads to the sign-in page, which notes the choice. */
+export const accessChoices = [
+  { id: "institutional", label: "Institutional investors", text: "Pension funds, insurers, endowments and other long-term investors." },
+  { id: "wealth", label: "Wealth and individual investors", text: "Family offices, high-net-worth and individual investors." },
+  { id: "media", label: "Media", text: "Press and media enquiries." },
+  { id: "other", label: "Someone else", text: "Anyone else with a Giantfuse enquiry." },
+] as const;

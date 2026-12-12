@@ -35,7 +35,7 @@ export const supportPages: PageRecord[] = [
     sources: [],
     provisional: true,
     indexable: false,
-    hero: { eyebrow: "Investor access", heading: "For existing investors." },
+    hero: { eyebrow: "Investor access", heading: "Log in or register." },
     sections: [{ type: "access", mode: "sign-in" }],
   },
   {

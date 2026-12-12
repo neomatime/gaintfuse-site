@@ -6,7 +6,7 @@ import Link from "@/components/ui/SiteLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { art } from "@/components/ui/art";
-import type { MenuSection } from "@/content/navigation";
+import { accessChoices, type MenuSection } from "@/content/navigation";
 
 type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; access: boolean; search: boolean };
 
@@ -124,12 +124,17 @@ export function Header({ logo, sections, contact, access, search }: Props) {
 
         <div className="flex items-center gap-2 xl:gap-4" onPointerEnter={(event) => hover(event, null, 120)}>
           {access && (
-            <Link
-              href="/investor-access"
-              className="nav-cta group hidden min-h-11 items-center gap-3 px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap uppercase nav:inline-flex"
+            <button
+              type="button"
+              data-trigger="access"
+              aria-expanded={open === "access"}
+              aria-controls="menu-access"
+              onPointerEnter={(event) => hover(event, "access", 120)}
+              onClick={(event) => toggle("access", event.timeStamp, event.detail === 0)}
+              className="nav-cta group hidden min-h-11 cursor-pointer items-center gap-3 px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.06em] whitespace-nowrap uppercase nav:inline-flex"
             >
-              Investor access <ArrowRight aria-hidden="true" className="size-3.5 transition-transform duration-700 group-hover:translate-x-1.5" />
-            </Link>
+              Investor access <ChevronDown aria-hidden="true" className={`size-3.5 transition-transform duration-700 group-hover:translate-y-0.5 ${open === "access" ? "rotate-180" : ""}`} />
+            </button>
           )}
           {search && (
             <Link href="/search" className="grid size-11 place-items-center text-white/90 transition-colors hover:text-accent-light" aria-label="Search the website">
@@ -180,10 +185,39 @@ export function Header({ logo, sections, contact, access, search }: Props) {
               </div>
             ) : null,
           )}
+          {access && open === "access" && (
+            <div id="menu-access" className="menu-content relative">
+              <div className="absolute inset-y-0 right-0 w-[34%]">
+                <Image src={art.meeting.src} alt="" fill sizes="34vw" className="object-cover" style={{ objectPosition: art.meeting.position }} />
+                <div className="absolute inset-0 bg-linear-to-r from-teal-900 via-teal-900/30 to-transparent" />
+              </div>
+              <div className="site-container relative grid grid-cols-[minmax(0,17rem)_minmax(0,1fr)] py-9">
+                <div className="border-r border-white/25 pr-8">
+                  <p className="text-[2.125rem] leading-[1.1] font-light tracking-tight">Investor access</p>
+                  <p className="mt-3 text-sm text-white/85">Tell us who you are and we will take you to the right place.</p>
+                </div>
+                <ul className="grid w-[32rem] grid-cols-1 content-start pl-10">
+                  {accessChoices.map((choice, i) => (
+                    <li key={choice.id} className="border-b border-white/15">
+                      <Link href={`/investor-access?type=${choice.id}`} className="menu-link group flex min-h-14 items-center gap-4 py-2 hover:text-accent-light" onClick={() => show(null)}>
+                        <span aria-hidden="true" className="w-6 shrink-0 text-xs font-semibold tracking-[0.14em] text-ember tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm">{choice.label}</span>
+                          <span className="block text-xs text-white/70">{choice.text}</span>
+                        </span>
+                        <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
       )}
       {/* Keeps aria-controls pointing at a real element while a panel is closed. */}
       {sections.map((section) => open !== section.id && <div key={section.id} id={`menu-${section.id}`} hidden />)}
+      {access && open !== "access" && <div id="menu-access" hidden />}
 
       <dialog ref={drawer} aria-label="Site navigation" className="drawer on-dark m-0 ml-auto h-dvh max-h-dvh w-full max-w-md overflow-y-auto bg-teal-950 p-0 text-white">
         <div className="flex h-18 items-center justify-between border-b border-white/15 px-5">
