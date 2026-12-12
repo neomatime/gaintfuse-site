@@ -6,6 +6,12 @@ import { z } from "zod";
  */
 export const APPROVED_INVESTOR_HOSTS: readonly string[] = [];
 
+/**
+ * Hosts of the separate, clearly labelled investor DEMO (no real sign-in, placeholder data, behind
+ * Vercel login protection). Honoured only in the development stage, never uat or production.
+ */
+export const DEMO_INVESTOR_HOSTS: readonly string[] = ["giantfuse-investor-demo.vercel.app"];
+
 const blank = (value: unknown) => (value === "" ? undefined : value);
 
 const envSchema = z.object({
@@ -32,8 +38,9 @@ export function approvedExternalUrl(value: string | undefined, hosts: readonly s
 }
 
 /**
- * Development only: lets a reviewer point the investor choices at the separate local demo app
- * (http://localhost:PORT). Never applies to uat or production, and never to any other host.
+ * Development stage only: lets a reviewer point the investor choices at the separate demo app, either
+ * on this computer (http://localhost:PORT) or at its protected review address. Never applies to uat or
+ * production, and never to any other host.
  */
 export function localDemoUrl(value: string | undefined, stage: string): string | null {
   if (!value || stage !== "development") return null;
@@ -43,8 +50,10 @@ export function localDemoUrl(value: string | undefined, stage: string): string |
   } catch {
     return null;
   }
-  if (url.protocol !== "http:" || url.hostname !== "localhost" || url.username || url.password) return null;
-  return url.href;
+  if (url.username || url.password) return null;
+  const local = url.protocol === "http:" && url.hostname === "localhost";
+  const hosted = url.protocol === "https:" && DEMO_INVESTOR_HOSTS.includes(url.hostname);
+  return local || hosted ? url.href : null;
 }
 
 export function readConfig(env: Record<string, string | undefined> = process.env) {

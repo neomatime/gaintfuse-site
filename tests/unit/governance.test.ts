@@ -86,4 +86,14 @@ describe("local investor demo address", () => {
     expect(read("development", "http://example.com")).toBeNull();
     expect(read("development", "https://example.com")).toBeNull();
   });
+  it("accepts the protected hosted demo only in development, only on its exact host", () => {
+    const demo = "https://giantfuse-investor-demo.vercel.app";
+    expect(read("development", demo)).toBe(`${demo}/`);
+    expect(read("uat", demo)).toBeNull();
+    expect(read("production", demo)).toBeNull();
+    expect(read("development", "https://giantfuse-investor-demo.vercel.app.evil.com")).toBeNull();
+    expect(read("development", "https://evil-giantfuse-investor-demo.vercel.app")).toBeNull();
+    expect(read("development", "http://giantfuse-investor-demo.vercel.app")).toBeNull();
+    expect(read("development", "https://user:pass@giantfuse-investor-demo.vercel.app")).toBeNull();
+  });
 });
