@@ -30,6 +30,24 @@ export const approachPages: PageRecord[] = [
           { icon: "shield", title: "Risk management", text: "A disciplined framework to manage risk.", href: `${base}/risk-management` },
         ],
       },
+      {
+        type: "steps",
+        heading: "How the process fits together.",
+        items: [
+          { title: "Philosophy", text: "A long-term, value-oriented mindset focused on quality, conviction and intrinsic value.", href: `${base}/philosophy` },
+          { title: "Strategic allocation", text: "A long-term framework that defines structural exposure across asset classes.", href: `${base}/strategic-asset-allocation` },
+          { title: "Tactical allocation", text: "Exposures adjusted as market conditions change and opportunities emerge.", href: `${base}/tactical-asset-allocation` },
+          { title: "Portfolio construction", text: "High-conviction investments combined with diversification into focused portfolios.", href: `${base}/portfolio-construction` },
+          { title: "Risk management", text: "Risk identified, measured, controlled and overseen throughout the process.", href: `${base}/risk-management` },
+        ],
+      },
+      { type: "allocation", datasetId: "dataset-allocation-c25", show: "both" },
+      {
+        type: "split",
+        heading: "Where the approach is applied.",
+        body: ["The same process sits behind each Giantfuse strategy, from long/short equities to multi-strategy and multi-asset solutions."],
+        link: { label: "View our strategies", href: "/strategies" },
+      },
     ],
   },
   {

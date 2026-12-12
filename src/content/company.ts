@@ -18,5 +18,8 @@ export const company = {
   instagram: null as string | null,
 };
 
+/** WhatsApp chat link built from the client-confirmed phone number (digits only, international format). */
+export const whatsappUrl = `https://wa.me/${company.phone.replace(/\D/g, "")}`;
+
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`;
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(company.mapQuery)}`;

@@ -2,15 +2,18 @@ import { ArrowRight } from "lucide-react";
 import Link from "@/components/ui/SiteLink";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
+import { ChatAssistant } from "@/components/layout/ChatAssistant";
 import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
 import { Header } from "@/components/navigation/Header";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig } from "@/config/site";
-import { getNavigation } from "@/lib/content";
+import { whatsappUrl } from "@/content/company";
+import { getCompany, getNavigation } from "@/lib/content";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const nav = getNavigation();
+  const company = getCompany();
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only z-50 bg-white px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
@@ -53,6 +56,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </main>
 
       <Footer />
+      {company && (
+        <ChatAssistant
+          context={{
+          summary: company.summary,
+          address: company.address,
+          hours: company.hours,
+          phone: company.phone,
+          email: company.email,
+          whatsappUrl,
+          investorAccess: siteConfig.investorAccessUrl !== null,
+          }}
+        />
+      )}
       <ScrollReveal />
     </div>
   );

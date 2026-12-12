@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Mail, Phone } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SiteLink";
 import { Allocation } from "@/components/data-display/Allocation";
@@ -15,6 +15,7 @@ import type { ArtKey, Item, Section } from "@/content/types";
 
 import { ContactPreview } from "@/features/contact/ContactPreview";
 import { ArticleList } from "@/features/insights/ArticleList";
+import { whatsappUrl } from "@/content/company";
 import { getCompany, getDataset, getPerformance } from "@/lib/content";
 
 type Of<T extends Section["type"]> = Extract<Section, { type: T }>;
@@ -364,6 +365,7 @@ function Contact() {
             <p className="mt-3 text-sm text-white/75">We will direct your enquiry to the right person.</p>
           </div>
           {company && (
+            <div className="space-y-5">
             <ul className="space-y-1 text-sm">
               <li>
                 <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex min-h-10 items-center gap-3 transition-colors hover:text-accent-light">
@@ -378,6 +380,19 @@ function Contact() {
                 </a>
               </li>
             </ul>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-h-12 items-center justify-between gap-3 border border-ember px-5 text-xs font-semibold tracking-[0.12em] text-ember uppercase transition-colors hover:bg-ember hover:text-teal-975"
+          >
+            <span className="flex items-center gap-3">
+              <MessageCircle aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.5} />
+              Chat on WhatsApp
+            </span>
+            <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+            </div>
           )}
         </div>
         <div className="p-7 sm:p-9">
