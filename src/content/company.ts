@@ -14,8 +14,8 @@ export const company = {
   hours: ["Monday – Friday", "08:30 – 17:00 SAST"],
   mapQuery: "155 West Street, Sandton, Johannesburg, South Africa",
   linkedin: "https://www.linkedin.com/company/giantfuse-capital-partners/",
-  /** No profile address supplied yet. Never invented. */
-  instagram: null as string | null,
+  /** Supplied by the client. The tracking parameter is dropped; it identifies a share, not the profile. */
+  instagram: "https://www.instagram.com/giantfusecapitalpartners/" as string | null,
 };
 
 /** WhatsApp chat link built from the client-confirmed phone number (digits only, international format). */

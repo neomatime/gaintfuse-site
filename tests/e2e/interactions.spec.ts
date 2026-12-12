@@ -76,7 +76,7 @@ test.describe("desktop", () => {
     await expect(page.getByRole("link", { name: /Chat on WhatsApp/ })).toHaveAttribute("href", "https://wa.me/27724166083");
     await expect(page.getByRole("main").getByRole("link", { name: "+27 72 416 6083" }).first()).toHaveAttribute("href", "tel:+27724166083");
     await expect(page.getByRole("contentinfo").getByRole("link", { name: /LinkedIn/ })).toHaveAttribute("href", /linkedin\.com\/company\/giantfuse/);
-    await expect(page.getByRole("img", { name: /Instagram profile link to be confirmed/ })).toBeVisible();
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/giantfusecapitalpartners/");
   });
 
   test.describe("cookie notice", () => {

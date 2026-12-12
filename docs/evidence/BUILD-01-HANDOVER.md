@@ -49,7 +49,7 @@ Content gaps and flags for the client:
 2. The allocation board shows 40/30/20/10; the instruction forbids it. Built as 40/30/30 per source. Client to confirm.
 3. Board and client wording needing compliance sign-off: "consistent returns", "enduring outperformance", "capital resilience", Long/Short "long and short positions" and "alpha" (mandate unconfirmed, conflicts with FR-05), "Trusted by investors", "experienced team", About profile text.
 4. "Meet our team" and "Our journey" point to existing pages; no team or history pages exist.
-5. No FSP or regulatory statement, no PAIA manual. Phone number differs from the source document. Instagram URL missing. Contact page uses a Google map embed (third party).
+5. No FSP or regulatory statement, no PAIA manual. Phone number differs from the source document. Instagram address supplied by the client (share tracking parameter removed). Contact page uses a Google map embed (third party).
 6. Net Zero document text appears borrowed from elsewhere (inference); verify.
 7. Photograph provenance and usage rights unconfirmed (CT-05).
 8. Investor access and contact are inert previews by instruction; no credentials or enquiries are handled.
