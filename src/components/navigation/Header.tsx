@@ -251,9 +251,22 @@ export function Header({ logo, sections, contact, access, search }: Props) {
             </Link>
           )}
           {access && (
-            <Link href="/investor-access" className="button mt-8 w-full">
-              Investor access <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
+            <details name="drawer-section" className="group mt-8 border border-white/25">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-4 text-sm font-semibold tracking-[0.06em] uppercase [&::-webkit-details-marker]:hidden">
+                Investor access
+                <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="px-4 pb-3">
+                {accessChoices.map((choice) => (
+                  <li key={choice.id} className="border-t border-white/15">
+                    <Link href={`/investor-access?type=${choice.id}`} className="flex min-h-12 items-center justify-between gap-4 py-2 text-sm">
+                      {choice.label}
+                      <ArrowRight aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </nav>
       </dialog>

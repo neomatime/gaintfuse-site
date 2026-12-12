@@ -76,6 +76,18 @@ test.describe("desktop", () => {
     for (const input of await page.locator("main input").all()) await expect(input).toBeDisabled();
   });
 
+  test("the phone menu offers the same investor access choices", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/about");
+    await page.getByRole("button", { name: "Open navigation" }).click();
+    const drawer = page.getByRole("dialog", { name: "Site navigation" });
+    await drawer.getByText("Investor access").click();
+    await expect(drawer.getByRole("link", { name: /Institutional investors/ })).toBeVisible();
+    await drawer.getByRole("link", { name: /Media/ }).click();
+    await expect(page).toHaveURL(/\/investor-access\?type=media/);
+    await expect(page.getByText("You chose Media.")).toBeVisible();
+  });
+
   test("investor access collects nothing", async ({ page }) => {
     await page.goto("/investor-access");
     await expect(page.locator("input[type=password]")).toHaveCount(0);
