@@ -49,11 +49,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   Contact us
                 </Link>
               )}
-              {siteConfig.investorAccessUrl && (
-                <a href={siteConfig.investorAccessUrl} rel="noopener noreferrer" className="hidden min-h-10 items-center border-l border-white/30 pl-5 text-[0.6875rem] font-semibold tracking-[0.08em] uppercase md:flex">
-                  Investor access
-                </a>
-              )}
             </div>
           </div>
         </div>
