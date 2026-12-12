@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ChatAssistant } from "@/components/layout/ChatAssistant";
+import { ScrollButton } from "@/components/layout/ScrollButton";
 import { AnnouncementTicker } from "@/components/layout/AnnouncementTicker";
 import { PageTransition, ScrollReveal } from "@/components/motion/PageMotion";
 import { Header } from "@/components/navigation/Header";
@@ -70,6 +71,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           }}
         />
       )}
+      <ScrollButton />
       <CookieBanner />
       <ScrollReveal />
     </div>
