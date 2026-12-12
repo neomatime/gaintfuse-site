@@ -43,7 +43,7 @@ export function ScrollButton() {
       type="button"
       onClick={go}
       aria-label={up ? "Scroll to the top of the page" : "Scroll to the bottom of the page"}
-      className="fixed right-4 bottom-24 z-40 grid size-11 place-items-center border border-white/25 bg-teal-950/90 text-white shadow-lg backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-light hover:bg-accent-light hover:text-teal-950 sm:right-6 sm:bottom-28"
+      className="scroll-button fixed right-4 bottom-24 z-40 grid size-11 place-items-center border border-white/25 bg-teal-950/90 text-white shadow-lg backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-light hover:bg-accent-light hover:text-teal-950 sm:right-6 sm:bottom-28"
     >
       {up ? <ArrowUp aria-hidden="true" className="size-5" /> : <ArrowDown aria-hidden="true" className="size-5" />}
     </button>
