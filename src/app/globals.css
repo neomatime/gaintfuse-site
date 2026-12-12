@@ -159,10 +159,6 @@
     color: var(--color-teal-950);
   }
   /* Underlined fields whose labels float up on focus or once filled. */
-  .contact-card {
-    border: 1px solid var(--color-divider);
-    box-shadow: 0 40px 70px -55px rgb(5 39 45 / 0.5);
-  }
   .field {
     position: relative;
     padding-top: 1.125rem;
@@ -648,14 +644,6 @@
     [data-media="drop"] img { animation-name: media-drop; }
     [data-media="iris"] img { animation-name: media-iris; }
     [data-media="zoom"] img { animation-name: media-zoom; }
-    /* Card pictures wipe in as they arrive, from the top or from the bottom, and retreat the same way. */
-    [data-media="from-top"] img,
-    [data-media="from-bottom"] img {
-      animation: media-in-top linear both, media-out-top linear forwards;
-      animation-timeline: --media, --media;
-      animation-range: entry var(--media-shift, 0%) cover 42%, exit 0% exit 100%;
-    }
-    [data-media="from-bottom"] img { animation-name: media-in-bottom, media-out-bottom; }
     /* Shade and text inside a picture frame fade in with the picture, so no dark fill or caption
        shows before the image does. There is no background behind a reveal. */
     [data-media] > :not(img) {
@@ -673,22 +661,6 @@
   }
 }
 
-@keyframes media-in-top {
-  from { clip-path: inset(0 0 100% 0); transform: scale(1.14); }
-  to { clip-path: inset(0); transform: none; }
-}
-@keyframes media-in-bottom {
-  from { clip-path: inset(100% 0 0 0); transform: scale(1.14); }
-  to { clip-path: inset(0); transform: none; }
-}
-@keyframes media-out-top {
-  0%, 24% { filter: none; clip-path: inset(0); opacity: 1; }
-  100% { filter: blur(6px) brightness(0.6); clip-path: inset(0 0 70% 0); opacity: 0.2; }
-}
-@keyframes media-out-bottom {
-  0%, 24% { filter: none; clip-path: inset(0); opacity: 1; }
-  100% { filter: blur(6px) brightness(0.6); clip-path: inset(70% 0 0 0); opacity: 0.2; }
-}
 @keyframes media-wipe-right {
   0%, 24% { filter: none; clip-path: inset(0); transform: none; opacity: 1; }
   100% { filter: blur(6px) brightness(0.6); clip-path: inset(0 0 0 70%); transform: scale(1.1); opacity: 0.2; }
@@ -943,3 +915,24 @@
 
 /* The scroll button steps aside while the chat is open, so it never covers the send button. */
 body:has(.gf-launch[aria-expanded="true"]) .scroll-button { display: none; }
+
+/*
+ * Card pictures stay under a solid panel until they are well on screen, so a half-shown picture is never
+ * left sitting at the edge of the window. The panel then slides off downwards or upwards (PageMotion sets
+ * data-open). Without scripting, or with reduced motion, there is no panel.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-cover]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--color-teal-900) url("/brand/logo-icon-favicon.png") center / 2.5rem no-repeat;
+    clip-path: inset(0);
+    pointer-events: none;
+    transition: clip-path 1.2s var(--ease-cinematic) var(--cover-delay, 0ms);
+  }
+  [data-cover="from-top"][data-open]::after { clip-path: inset(100% 0 0 0); }
+  [data-cover="from-bottom"][data-open]::after { clip-path: inset(0 0 100% 0); }
+  [data-steady] [data-cover]::after { display: none; }
+}

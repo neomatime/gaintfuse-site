@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 import Link from "@/components/ui/SiteLink";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
@@ -39,6 +39,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
             )}
             <AnnouncementTicker items={nav.announcement ? [{ text: nav.announcement, href: "/investment-approach", mobileOnly: true }, ...nav.ticker] : nav.ticker} />
             <div className="flex shrink-0 items-center gap-5">
+              {/* A label, not a picker: the website has one region. */}
+              <p className="hidden min-h-10 items-center gap-2 border-r border-white/30 pr-5 text-[0.8125rem] text-white/85 md:flex">
+                <Globe aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                South Africa
+              </p>
               {nav.contact && (
                 <Link href="/contact" className="flex min-h-10 items-center text-[0.6875rem] font-semibold tracking-[0.08em] text-ember uppercase transition-colors hover:text-white">
                   Contact us

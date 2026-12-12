@@ -15,8 +15,7 @@ export function mediaEffect(seed: string, index = 0): { "data-media": (typeof ef
 /** Uneven on purpose, so a row of cards does not read as a simple alternation. */
 const cardOrder = ["from-top", "from-bottom", "from-bottom", "from-top", "from-bottom", "from-top"] as const;
 
-/** Card pictures wipe in from the top or the bottom as they are scrolled to. */
-export function cardEffect(index: number): { "data-media": (typeof cardOrder)[number]; style: CSSProperties } {
-  return { "data-media": cardOrder[index % cardOrder.length], style: { "--media-shift": `${(index % 4) * 6}%` } as CSSProperties };
+/** Card pictures sit under a panel that slides off from the top or the bottom once they are well on screen. */
+export function cardEffect(index: number): { "data-cover": (typeof cardOrder)[number]; style: CSSProperties } {
+  return { "data-cover": cardOrder[index % cardOrder.length], style: { "--cover-delay": `${(index % 4) * 140}ms` } as CSSProperties };
 }
-

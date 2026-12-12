@@ -2,7 +2,6 @@ import { Search } from "lucide-react";
 import Form from "next/form";
 import Link from "@/components/ui/SiteLink";
 import { notFound } from "next/navigation";
-import { ProvisionalNote } from "@/components/editorial/ContentPage";
 import { Hero } from "@/components/editorial/Hero";
 import { Select } from "@/components/ui/Select";
 import { buildSearchIndex } from "@/features/search/index-builder";
@@ -29,7 +28,6 @@ export default async function SearchPage({ searchParams }: Props) {
   return (
     <>
       <Hero hero={page.hero} crumbs={[{ label: "Home", href: "/" }, { label: "Search" }]} />
-      <ProvisionalNote />
       <div className="site-container section-pad">
         <Form action="/search" role="search" className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-8">
           <div className="field flex-1">

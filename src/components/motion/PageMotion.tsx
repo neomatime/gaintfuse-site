@@ -94,6 +94,19 @@ export function ScrollReveal() {
     );
     document.querySelectorAll("[data-count]").forEach((el) => live(el) && counters.observe(el));
 
+    // Card pictures are uncovered once their top has been scrolled into the upper two thirds of the window.
+    const covers = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          covers.unobserve(entry.target);
+          (entry.target as HTMLElement).dataset.open = "";
+        }
+      },
+      { rootMargin: "0px 0px -35% 0px" },
+    );
+    document.querySelectorAll("[data-cover]").forEach((el) => covers.observe(el));
+
     targets.forEach((_, el) => {
       if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
       el.dataset.motion = "out";
@@ -103,6 +116,7 @@ export function ScrollReveal() {
     return () => {
       observer.disconnect();
       counters.disconnect();
+      covers.disconnect();
       targets.forEach((_, el) => delete el.dataset.motion);
     };
   }, [pathname]);

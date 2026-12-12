@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ProvisionalNote } from "@/components/editorial/ContentPage";
 import { Hero } from "@/components/editorial/Hero";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ArticleList, categoryLabels, formatDate } from "@/features/insights/ArticleList";
@@ -32,7 +31,6 @@ export default async function ArticlePage({ params }: Props) {
           { label: article.title },
         ]}
       />
-      <ProvisionalNote />
       <article className="site-container section-pad">
         <div className="mx-auto max-w-[42rem]">
           <p className="border-b border-divider pb-4 text-sm text-muted">

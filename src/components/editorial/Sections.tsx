@@ -353,51 +353,51 @@ function Legal({ headings }: Of<"legal">) {
   );
 }
 
+/** Full width, laid out like the office panel and map below it: details on the left, the form filling the right. */
 function Contact() {
   const company = getCompany();
+  const icon = { "aria-hidden": true, className: "size-4.5", strokeWidth: 1.5 } as const;
+  const circle = "grid size-11 shrink-0 place-items-center rounded-full border border-white/30";
+  const row = "flex items-center gap-4 transition-colors hover:text-accent-light";
   return (
-    <div className="site-container py-12 lg:py-16">
-      <div className="contact-card mx-auto grid max-w-[64rem] overflow-hidden rounded-sm bg-white lg:grid-cols-[2fr_3fr]">
-        <div className="on-dark flex flex-col justify-between gap-8 bg-teal-950 p-7 text-white sm:p-9">
-          <div>
-            <p className="eyebrow text-accent-light">Get in touch</p>
-            <h2 className="mt-4 text-3xl leading-tight font-light">Speak to our team.</h2>
-            <p className="mt-3 text-sm text-white/75">We will direct your enquiry to the right person.</p>
-          </div>
-          {company && (
-            <div className="space-y-5">
-            <ul className="space-y-1 text-sm">
+    <div className="grid lg:grid-cols-[2fr_3fr]">
+      <div className="on-dark section-pad bg-teal-950 px-(--gutter) text-white">
+        <p className="eyebrow text-accent-light">Get in touch</p>
+        <h2 className="heading mt-4">Speak to our team.</h2>
+        <p className="mt-5 text-white/85">We will direct your enquiry to the right person.</p>
+        {company && (
+          <>
+            <ul className="mt-8 space-y-4 text-sm">
               <li>
-                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="flex min-h-10 items-center gap-3 transition-colors hover:text-accent-light">
-                  <Phone aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className={row}>
+                  <span className={circle}><Phone {...icon} /></span>
                   {company.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${company.email}`} className="flex min-h-10 items-center gap-3 break-all transition-colors hover:text-accent-light">
-                  <Mail aria-hidden="true" className="size-4 shrink-0" strokeWidth={1.5} />
+                <a href={`mailto:${company.email}`} className={`${row} break-all`}>
+                  <span className={circle}><Mail {...icon} /></span>
                   {company.email}
                 </a>
               </li>
             </ul>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex min-h-12 items-center justify-between gap-3 border border-ember px-5 text-xs font-semibold tracking-[0.12em] text-ember uppercase transition-colors hover:bg-ember hover:text-teal-975"
-          >
-            <span className="flex items-center gap-3">
-              <MessageCircle aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.5} />
-              Chat on WhatsApp
-            </span>
-            <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-            </div>
-          )}
-        </div>
-        <div className="p-7 sm:p-9">
-          <ContactPreview />
-        </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-8 flex min-h-12 max-w-[26rem] items-center justify-between gap-3 border border-ember px-5 text-xs font-semibold tracking-[0.12em] text-ember uppercase transition-colors hover:bg-ember hover:text-teal-975"
+            >
+              <span className="flex items-center gap-3">
+                <MessageCircle aria-hidden="true" className="size-4.5 shrink-0" strokeWidth={1.5} />
+                Chat on WhatsApp
+              </span>
+              <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          </>
+        )}
+      </div>
+      <div className="section-pad bg-white px-(--gutter) md:px-12 lg:px-20">
+        <ContactPreview />
       </div>
     </div>
   );

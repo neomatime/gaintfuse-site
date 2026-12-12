@@ -118,30 +118,24 @@ test.describe("desktop", () => {
     await expect(page.getByRole("navigation", { name: "Main" })).toBeInViewport();
   });
 
-  test("card pictures wipe in from the top or the bottom and are whole once in view", async ({ page }) => {
+  test("card pictures stay covered until well on screen, then open from the top or the bottom", async ({ page }) => {
     await page.goto("/");
-    const cards = page.locator("main li [data-media]");
-    const effects = await cards.evaluateAll((all) => all.map((a) => a.getAttribute("data-media")));
-    expect(effects.length).toBeGreaterThanOrEqual(4);
-    expect(new Set(effects.slice(0, 4))).toEqual(new Set(["from-top", "from-bottom"]));
+    const cards = page.locator("main li [data-cover]");
+    const order = await cards.evaluateAll((all) => all.map((a) => a.getAttribute("data-cover")));
+    expect(order.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(order.slice(0, 4))).toEqual(new Set(["from-top", "from-bottom"]));
 
-    // Put the first card at a given height on screen and read how its picture looks.
-    const lookAt = (fraction: number) =>
-      cards.first().evaluate(async (card, at) => {
-        document.documentElement.style.scrollBehavior = "auto";
-        scrollTo(0, scrollY + card.getBoundingClientRect().top - innerHeight * at);
-        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
-        const style = getComputedStyle(card.querySelector("img")!);
-        return `${style.opacity} ${style.clipPath} ${style.transform}`;
-      }, fraction);
-    // Arriving from below it is still being revealed; settled in view it is whole.
-    const entering = await lookAt(0.97);
-    const settled = await lookAt(0.3);
-    expect(entering).not.toBe(settled);
-    expect(settled).toMatch(/^1 /);
-    // Leaving through the top it recedes, and scrolling back restores it.
-    expect(await lookAt(-0.25)).not.toBe(settled);
-    expect(await lookAt(0.3)).toBe(settled);
+    const card = cards.first();
+    // Only a sliver on screen: still covered.
+    await card.evaluate((el) => {
+      document.documentElement.style.scrollBehavior = "auto";
+      scrollTo(0, scrollY + el.getBoundingClientRect().top - innerHeight * 0.92);
+    });
+    await page.waitForTimeout(400);
+    await expect(card).not.toHaveAttribute("data-open");
+    await card.scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 200);
+    await expect(card).toHaveAttribute("data-open", "");
   });
 
   test("insights stays still: no scroll-driven pictures or reveals", async ({ page }) => {
