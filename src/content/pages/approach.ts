@@ -34,7 +34,7 @@ export const approachPages: PageRecord[] = [
         type: "steps",
         heading: "How the process fits together.",
         items: [
-          { title: "Philosophy", text: "A long-term, value-oriented mindset focused on quality, conviction and intrinsic value.", href: `${base}/philosophy` },
+          { title: "Philosophy", text: "Quality companies at a reasonable price, held with high conviction.", href: `${base}/philosophy` },
           { title: "Strategic allocation", text: "A long-term framework that defines structural exposure across asset classes.", href: `${base}/strategic-asset-allocation` },
           { title: "Tactical allocation", text: "Exposures adjusted as market conditions change and opportunities emerge.", href: `${base}/tactical-asset-allocation` },
           { title: "Portfolio construction", text: "High-conviction investments combined with diversification into focused portfolios.", href: `${base}/portfolio-construction` },
@@ -55,18 +55,23 @@ export const approachPages: PageRecord[] = [
     route: `${base}/philosophy`,
     label: "Investment Philosophy",
     category: "Investment Approach",
-    description: "Quality at a reasonable price, high conviction, diversification and risk awareness.",
+    description: "Raising the bar for diversification: superior performance with less-than-commensurate risk.",
     keywords: ["value", "conviction", "quality", "diversification"],
     sources: ["C25 p4", "C25 p5", "C25 p8"],
-    hero: { eyebrow, heading: "Investment Philosophy", intro: "A long-term, value-oriented approach with a focus on quality and risk control.", art: "mist" },
+    hero: { eyebrow, heading: "Investment Philosophy", intro: "Raising the bar for diversification.", art: "mist" },
     sections: [
-      { type: "split", heading: "Our investment beliefs.", body: ["We invest with conviction, disciplined analysis and a focus on intrinsic value, seeking opportunities that deliver sustainable, risk-adjusted returns."] },
+      { type: "split", heading: "Raising the bar for diversification.", body: ["Our philosophy derives from an uncorrelated strategy we apply to our investors’ portfolios to improve risk-adjusted returns."] },
+      {
+        type: "split",
+        heading: "Superior performance with less-than-commensurate risk.",
+        body: ["Our goal is not superior investment performance but superior performance with less-than-commensurate risk. Above-average gains in good times are not necessarily proof of a manager’s skill; it takes superior performance in bad times to prove that those good-time gains were earned through skill, not simply the acceptance of above-average risk."],
+      },
       {
         type: "cards",
         items: [
-          { title: "Quality", text: "Invest in resilient businesses with enduring value.", art: "plaza", href: "/strategies/long-short-equities" },
-          { title: "Conviction", text: "Maintain high conviction through market cycles.", art: "facade", href: `${base}/portfolio-construction` },
-          { title: "Discipline", text: "Apply a consistent, risk-controlled process.", art: "executive", href: `${base}/risk-management` },
+          { title: "Quality", text: "Quality companies at a reasonable price, then growth, mean-reversion and re-pricing opportunities.", art: "plaza", href: "/strategies/long-short-equities" },
+          { title: "Conviction", text: "High-conviction calls held through the market cycle, without shying away from volatility.", art: "facade", href: `${base}/portfolio-construction` },
+          { title: "Flexibility", text: "A focused portfolio with a flexible mandate, not bound to any specific asset class.", art: "executive", href: `${base}/risk-management` },
         ],
       },
     ],

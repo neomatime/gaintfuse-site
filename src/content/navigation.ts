@@ -75,7 +75,7 @@ export const chrome = {
     { text: "An alternative investment and asset management firm focused on diversification, value and risk control.", href: "/about" },
     { label: "Our values", text: "Partnership · Client Service · Integrity · Excellence", href: "/about/our-values" },
     { label: "Our strategies", text: "Multi-Strategy · Long/Short Equities · Fixed Income · Commodities", href: "/strategies" },
-    { label: "Who we serve", text: "Institutional Investors · Family Investment Groups · Qualified High-Net-Worth Investors", href: "/about/our-clients" },
+    { label: "Who we serve", text: "Institutional Investors · Wealth and Retail Investors", href: "/about/our-clients" },
     { text: "Investing for a more sustainable and resilient world.", href: "/responsibility" },
     { label: "Sandton, Johannesburg", text: "Monday – Friday, 08:30 – 17:00 SAST", href: "/contact" },
   ] as { label?: string; text: string; href: string }[],

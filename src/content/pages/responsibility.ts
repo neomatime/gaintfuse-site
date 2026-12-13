@@ -44,16 +44,19 @@ export const responsibilityPages: PageRecord[] = [
     sections: [
       {
         type: "split",
-        heading: "ESG as a lens on risk and opportunity.",
-        body: ["Investment teams may analyse ESG information in a manner consistent with their investment style and strategy guidelines, to set exclusions, drive tilts or select securities."],
+        heading: "ESG as a tool for identifying risk and capturing opportunity.",
+        body: [
+          "At Giantfuse Capital Partners, we believe environmental, social and governance (ESG) factors are important tools for identifying investment risk and capturing opportunity. Our investment teams across equities, fixed income, liquidity and alternatives may analyse ESG information in a manner consistent with the investment style and specific strategy guidelines. ESG factors may be used to set exclusions, drive tilts, or seek to select securities with strong ESG ratings.",
+          "Among our investment offerings, there is a range of practice in how ESG data and analysis are applied. Our ESG and impact investing occurs across a spectrum of five categories.",
+        ],
       },
       {
         type: "steps",
         heading: "Five categories",
         items: [
-          { title: "ESG Integrated", text: "ESG analysis may inform how companies and issuers are evaluated." },
+          { title: "ESG Integrated", text: "ESG analysis may inform how we evaluate companies and issuers." },
           { title: "ESG Aligned", text: "ESG criteria are used to screen out companies and issuers." },
-          { title: "ESG Enhanced", text: "ESG analysis informs evaluation, the eligible universe and portfolio construction." },
+          { title: "ESG Enhanced", text: "ESG analysis informs how we evaluate companies, the universe of eligible securities and our portfolio construction process." },
           { title: "ESG Impact", text: "Capital is invested to seek to benefit from or accelerate specific ESG trends." },
           { title: "ESG Catalyst", text: "Strategies that seek to advance diversity among capital market participants." },
         ],
