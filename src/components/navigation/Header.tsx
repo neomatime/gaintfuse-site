@@ -4,18 +4,13 @@ import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/ui/SiteLink";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { art } from "@/components/ui/art";
 import { accessChoices, type MenuSection } from "@/content/navigation";
 
 type Props = { logo: ReactNode; sections: MenuSection[]; contact: boolean; accessUrl: string | null; search: boolean };
 
 const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
-const onScroll = (changed: () => void) => {
-  window.addEventListener("scroll", changed, { passive: true });
-  return () => window.removeEventListener("scroll", changed);
-};
 
 /**
  * Sign-in is never part of this website. The investor choices appear only when a client-confirmed provider
@@ -35,9 +30,6 @@ export function Header({ logo, sections, contact, accessUrl, search }: Props) {
   const drawer = useRef<HTMLDialogElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const openedAt = useRef(0);
-  // On the home page the bar is see-through over the film until you scroll or open a menu.
-  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 8, () => false);
-  const home = pathname === "/";
 
   const show = useCallback((id: string | null) => {
     window.clearTimeout(timer.current);
@@ -97,8 +89,6 @@ export function Header({ logo, sections, contact, accessUrl, search }: Props) {
   return (
     <header
       ref={header}
-      data-home={home || undefined}
-      data-over={(home && !scrolled && !open) || undefined}
       className="on-dark relative border-b border-white/10 bg-teal-900 text-white"
       onPointerLeave={(event) => hover(event, null, 220)}
       onBlur={(event) => {
