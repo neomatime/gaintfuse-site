@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Silent looping film over the still poster. The poster is the first thing painted, so loading
- * stays fast; the film fades in once it is actually playing. It is skipped for visitors who
+ * stays fast and it is the film's first frame; the film takes over as soon as it is playing, from
+ * the start, including when the visitor comes back to the page. It is skipped for visitors who
  * prefer reduced motion, who have asked to save data, and on small screens.
  */
 export function HeroVideo({ src }: { src: string }) {
@@ -26,11 +27,24 @@ export function HeroVideo({ src }: { src: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!enabled) return;
+    const restart = () => {
+      const film = video.current;
+      if (!film) return;
+      film.currentTime = 0;
+      film.play().catch(() => {});
+    };
+    restart();
+    window.addEventListener("pageshow", restart);
+    return () => window.removeEventListener("pageshow", restart);
+  }, [enabled]);
+
   if (!enabled) return null;
   return (
     <video
       ref={video}
-      className="absolute inset-0 size-full object-cover transition-opacity duration-[2000ms] ease-out"
+      className="absolute inset-0 size-full object-cover transition-opacity duration-300 ease-out"
       style={{ opacity: playing ? 1 : 0, objectPosition: "50% 0%" }}
       src={src}
       autoPlay
