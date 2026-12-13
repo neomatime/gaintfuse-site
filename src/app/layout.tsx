@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#05272d" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-ZA" className={inter.variable}>
+    <html lang="en-ZA" className={inter.variable} data-scroll-behavior="smooth">
       <body>
         <Splash />
         {children}
