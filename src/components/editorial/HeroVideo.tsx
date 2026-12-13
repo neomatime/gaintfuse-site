@@ -31,7 +31,7 @@ export function HeroVideo({ src }: { src: string }) {
     <video
       ref={video}
       className="absolute inset-0 size-full object-cover transition-opacity duration-[2000ms] ease-out"
-      style={{ opacity: playing ? 1 : 0, objectPosition: "50% 60%" }}
+      style={{ opacity: playing ? 1 : 0, objectPosition: "50% 0%" }}
       src={src}
       autoPlay
       muted

@@ -38,8 +38,8 @@ function HomeHero({ hero }: { hero: PageRecord["hero"] }) {
         {hero.art === "peaks" ? (
           <>
             {/* The film's own first frame, so the poster and the video match. */}
-            <Image src="/video/hero-poster.webp" alt="" fill priority unoptimized sizes="100vw" className="hero-image object-cover" style={{ objectPosition: "50% 60%" }} />
-            <HeroVideo src="/video/hero.mp4" />
+            <Image src="/video/hero-ridge-poster.webp" alt="" fill priority unoptimized sizes="100vw" className="hero-image object-cover" style={{ objectPosition: "50% 0%" }} />
+            <HeroVideo src="/video/hero-ridge.mp4" />
           </>
         ) : (
           <Image src={image.src} alt="" fill priority sizes="100vw" quality={90} className="hero-image object-cover" style={{ objectPosition: image.position }} />
